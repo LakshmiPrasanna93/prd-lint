@@ -1,0 +1,67 @@
+{
+  "model": "gemini-3.8-flash",
+  "date": "2026-12-19",
+  "issues": [
+    {
+      "quote": "Agents spend most of each shift typing answers to questions that have been answered before.",
+      "problem": "Unsubstantiated assumption without baseline data or quantification of current agent time allocation.",
+      "fix": "Add specific quantitative baseline data, such as: 'Based on time-tracking data, Tier 1 support agents spend an estimated 62% of their shift typing repetitive responses to top 20 recurring issue categories.'"
+    },
+    {
+      "quote": "Support agents and team leads at accounts on the Pro plan.",
+      "problem": "Team leads are listed as target users, but their specific workflow, permissions, or supervisory features are entirely absent from the solution and requirements.",
+      "fix": "Specify the role and requirements for team leads (e.g., ability to toggle the feature on/off, review draft acceptance rates, manage knowledge base connections, or inspect agent edits) or remove them from target users."
+    },
+    {
+      "quote": "An LLM reads the ticket and its last 10 messages",
+      "problem": "The arbitrary 10-message truncation may omit the initial problem description, key system metadata, or ticket context if the ticket history exceeds 10 interactions.",
+      "fix": "Define an explicit context window strategy, such as always including the initial ticket body plus the most recent N messages, subject to a defined token limit."
+    },
+    {
+      "quote": "The drafts should match the agent's tone seamlessly.",
+      "problem": "Vague, subjective requirement with no definition of how tone is determined, personalized, or tested.",
+      "fix": "Define measurable criteria or implementation specifications for tone matching, such as selecting from predefined tone profiles (e.g., 'Formal', 'Casual', 'Empathetic') or passing style guidelines in the system prompt."
+    },
+    {
+      "quote": "The model can draw on various knowledge sources.",
+      "problem": "Vague and undefined technical requirement. It does not state which knowledge sources are supported, how they are indexed, or how permissions are respected.",
+      "fix": "Explicitly enumerate supported knowledge sources (e.g., public Help Center articles, internal macro templates) and specify the retrieval mechanism (e.g., RAG via vector search with tenant isolation)."
+    },
+    {
+      "quote": "When the model is confident, the draft is sent to the customer automatically.",
+      "problem": "Direct contradiction with the earlier requirement that 'The agent edits the draft and sends it. Agents can override any draft.' Additionally, 'confident' is unquantified and autonomous sending presents severe risk of customer-facing hallucination.",
+      "fix": "Resolve the contradiction by clarifying human-in-the-loop requirements. If auto-send is retained, clearly separate it into a distinct feature tier with a strictly defined numerical confidence threshold (e.g., confidence score >= 0.95), an audit log, and customer opt-in controls."
+    },
+    {
+      "quote": "Agents feel more productive.",
+      "problem": "Unmeasurable success metric lacking a numerical target, measurement cadence, and collection methodology.",
+      "fix": "Replace with a measurable metric: 'Quarterly agent survey shows an average productivity satisfaction rating of at least 4.0 out of 5, with at least a 60% response rate' and/or add 'Draft acceptance rate of at least 65% with an average edit distance of under 20%.'"
+    },
+    {
+      "quote": "Cost per draft. We expect costs to stay low.",
+      "problem": "Vague risk statement with no defined acceptable unit economics or cost caps.",
+      "fix": "Establish explicit target metrics: 'Model inference cost must not exceed $0.02 per generated draft, with an average monthly cost cap of $50 per active agent seat.'"
+    },
+    {
+      "quote": "All Pro accounts on day one.",
+      "problem": "High-risk rollout strategy ('big bang') without a phased release, feature flag controls, or rollback plan, particularly hazardous for non-deterministic generative AI.",
+      "fix": "Define a phased rollout plan: internal dogfooding (Week 1), opt-in beta with 10 Pro accounts (Weeks 2-3), 25% rollout (Week 4), and 100% rollout conditional on safety, latency, and CSAT guardrails."
+    },
+    {
+      "quote": "",
+      "problem": "Missing non-functional requirements and Service Level Agreements (SLAs), particularly for generation latency.",
+      "fix": "Add a Non-Functional Requirements section specifying latency targets (e.g., 'P95 draft generation latency must be under 2.5 seconds so as not to interrupt the agent workflow')."
+    },
+    {
+      "quote": "",
+      "problem": "Missing data privacy, security, and compliance requirements regarding PII and third-party LLM data usage.",
+      "fix": "Add a Security & Compliance section detailing tenant data isolation, PII masking/redaction prior to LLM submission, and strict zero-data-retention agreements with LLM vendors."
+    },
+    {
+      "quote": "",
+      "problem": "Missing UI/UX specifications for how the draft is presented to the agent, how edits/overrides are captured, and how failures or timeouts are communicated.",
+      "fix": "Add a UI/UX section or mockups showing draft placement inside the agent console, acceptance/rejection actions (e.g., hotkeys, accept button), and fallback states when the model fails or times out."
+    }
+  ],
+  "raw": "{\"issues\":[{\"quote\":\"Agents spend most of each shift typing answers to questions that have been answered before.\",\"problem\":\"Unsubstantiated assumption without baseline data or quantification of current agent time allocation.\",\"fix\":\"Add specific quantitative baseline data, such as: 'Based on time-tracking data, Tier 1 support agents spend an estimated 62% of their shift typing repetitive responses to top 20 recurring issue categories.'\"},{\"quote\":\"Support agents and team leads at accounts on the Pro plan.\",\"problem\":\"Team leads are listed as target users, but their specific workflow, permissions, or supervisory features are entirely absent from the solution and requirements.\",\"fix\":\"Specify the role and requirements for team leads (e.g., ability to toggle the feature on/off, review draft acceptance rates, manage knowledge base connections, or inspect agent edits) or remove them from target users.\"},{\"quote\":\"An LLM reads the ticket and its last 10 messages\",\"problem\":\"The arbitrary 10-message truncation may omit the initial problem description, key system metadata, or ticket context if the ticket history exceeds 10 interactions.\",\"fix\":\"Define an explicit context window strategy, such as always including the initial ticket body plus the most recent N messages, subject to a defined token limit.\"},{\"quote\":\"The drafts should match the agent's tone seamlessly.\",\"problem\":\"Vague, subjective requirement with no definition of how tone is determined, personalized, or tested.\",\"fix\":\"Define measurable criteria or implementation specifications for tone matching, such as selecting from predefined tone profiles (e.g., 'Formal', 'Casual', 'Empathetic') or passing style guidelines in the system prompt.\"},{\"quote\":\"The model can draw on various knowledge sources.\",\"problem\":\"Vague and undefined technical requirement. It does not state which knowledge sources are supported, how they are indexed, or how permissions are respected.\",\"fix\":\"Explicitly enumerate supported knowledge sources (e.g., public Help Center articles, internal macro templates) and specify the retrieval mechanism (e.g., RAG via vector search with tenant isolation).\"},{\"quote\":\"When the model is confident, the draft is sent to the customer automatically.\",\"problem\":\"Direct contradiction with the earlier requirement that 'The agent edits the draft and sends it. Agents can override any draft.' Additionally, 'confident' is unquantified and autonomous sending presents severe risk of customer-facing hallucination.\",\"fix\":\"Resolve the contradiction by clarifying human-in-the-loop requirements. If auto-send is retained, clearly separate it into a distinct feature tier with a strictly defined numerical confidence threshold (e.g., confidence score >= 0.95), an audit log, and customer opt-in controls.\"},{\"quote\":\"Agents feel more productive.\",\"problem\":\"Unmeasurable success metric lacking a numerical target, measurement cadence, and collection methodology.\",\"fix\":\"Replace with a measurable metric: 'Quarterly agent survey shows an average productivity satisfaction rating of at least 4.0 out of 5, with at least a 60% response rate' and/or add 'Draft acceptance rate of at least 65% with an average edit distance of under 20%.'\"},{\"quote\":\"Cost per draft. We expect costs to stay low.\",\"problem\":\"Vague risk statement with no defined acceptable unit economics or cost caps.\",\"fix\":\"Establish explicit target metrics: 'Model inference cost must not exceed $0.02 per generated draft, with an average monthly cost cap of $50 per active agent seat.'\"},{\"quote\":\"All Pro accounts on day one.\",\"problem\":\"High-risk rollout strategy ('big bang') without a phased release, feature flag controls, or rollback plan, particularly hazardous for non-deterministic generative AI.\",\"fix\":\"Define a phased rollout plan: internal dogfooding (Week 1), opt-in beta with 10 Pro accounts (Weeks 2-3), 25% rollout (Week 4), and 100% rollout conditional on safety, latency, and CSAT guardrails.\"},{\"quote\":\"\",\"problem\":\"Missing non-functional requirements and Service Level Agreements (SLAs), particularly for generation latency.\",\"fix\":\"Add a Non-Functional Requirements section specifying latency targets (e.g., 'P95 draft generation latency must be under 2.5 seconds so as not to interrupt the agent workflow').\"},{\"quote\":\"\",\"problem\":\"Missing data privacy, security, and compliance requirements regarding PII and third-party LLM data usage.\",\"fix\":\"Add a Security & Compliance section detailing tenant data isolation, PII masking/redaction prior to LLM submission, and strict zero-data-retention agreements with LLM vendors.\"},{\"quote\":\"\",\"problem\":\"Missing UI/UX specifications for how the draft is presented to the agent, how edits/overrides are captured, and how failures or timeouts are communicated.\",\"fix\":\"Add a UI/UX section or mockups showing draft placement inside the agent console, acceptance/rejection actions (e.g., hotkeys, accept button), and fallback states when the model fails or times out.\"}]}"
+}

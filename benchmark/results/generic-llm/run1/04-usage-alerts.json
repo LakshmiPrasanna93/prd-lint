@@ -1,0 +1,57 @@
+{
+  "model": "gemini-3.8-flash",
+  "date": "2026-12-19",
+  "issues": [
+    {
+      "quote": "Customers on usage-based plans get surprise invoices, and billing disputes cost us refunds every month.",
+      "problem": "Unquantified problem statement. The amount or percentage of revenue lost to refunds is not stated, making it difficult to measure financial ROI.",
+      "fix": "Quantify the current monthly refund volume and dollar value (e.g., 'costing an average of $18,000 in refunds per month')."
+    },
+    {
+      "quote": "Alerts are sent quickly after usage crosses a threshold.",
+      "problem": "Vague wording and direct contradiction with the nightly batch calculation mentioned in the very next line.",
+      "fix": "Resolve the contradiction by defining an explicit latency SLA, such as: 'Alerts are queued and sent within 1 hour after the nightly usage batch job completes.'"
+    },
+    {
+      "quote": "Customers will set thresholds if we prompt them.",
+      "problem": "Untested assumption presented as fact without supporting user research, telemetry, or validation plan.",
+      "fix": "Frame as a hypothesis and define default thresholds (e.g., auto-apply 80% and 100%) so value is delivered even if users ignore prompts."
+    },
+    {
+      "quote": "Show a banner to all users in the account when usage is over 100%.",
+      "problem": "Audience mismatch and privacy/confusion risk. The 'Users' section restricts the audience to owners and billing admins, but standard users may lack permissions or context to resolve billing issues.",
+      "fix": "Restrict in-app overage banner visibility to users with 'Owner' and 'Billing Admin' roles, or define distinct user-facing copy directing members to contact their admin."
+    },
+    {
+      "quote": "The settings page should be intuitive.",
+      "problem": "Subjective and untestable requirement.",
+      "fix": "Specify functional requirements and success criteria for UX (e.g., 'Admins can add/edit/delete up to 5 custom percentage thresholds with validation preventing duplicate or negative values')."
+    },
+    {
+      "quote": "Email the billing admin at 80% and 100% of the plan's included usage.",
+      "problem": "Ambiguity for multi-metric plans. It is unclear how alerts behave if an account tracks multiple usage dimensions (e.g., API calls, seats, storage).",
+      "fix": "Clarify whether thresholds are configured per individual metric or aggregated, and detail email copy behavior when multiple metrics breach thresholds simultaneously."
+    },
+    {
+      "quote": "Alert email open rate.",
+      "problem": "Metric without a baseline, target number, or clear tie to business outcomes.",
+      "fix": "Quantify target and timeframe (e.g., 'Achieve ≥40% unique open rate and ≥10% click-through rate to billing settings across alert emails during the first 60 days post-launch')."
+    },
+    {
+      "quote": "Phased: 10% of accounts, then 50%, then all, over three weeks.",
+      "problem": "Rollout plan lacks evaluation gates and rollback criteria between phases.",
+      "fix": "Add explicit stage-gate criteria (e.g., 'Hold at 10% for 7 days; promote to 50% only if email delivery rate is >98% and no critical bug reports are submitted to support')."
+    },
+    {
+      "quote": "",
+      "problem": "Missing 'Non-Goals' or 'Out of Scope' section.",
+      "fix": "Add a Non-Goals section explicitly ruling out hard usage caps, auto-upgrades to higher tiers, and automated throttling."
+    },
+    {
+      "quote": "",
+      "problem": "Missing edge case handling for threshold updates mid-cycle.",
+      "fix": "Add requirement detailing alert behavior if an admin creates or edits a threshold for a percentage that has already been exceeded during the current billing cycle."
+    }
+  ],
+  "raw": "{\n  \"issues\": [\n    {\n      \"quote\": \"Customers on usage-based plans get surprise invoices, and billing disputes cost us refunds every month.\",\n      \"problem\": \"Unquantified problem statement. The amount or percentage of revenue lost to refunds is not stated, making it difficult to measure financial ROI.\",\n      \"fix\": \"Quantify the current monthly refund volume and dollar value (e.g., 'costing an average of $18,000 in refunds per month').\"\n    },\n    {\n      \"quote\": \"Alerts are sent quickly after usage crosses a threshold.\",\n      \"problem\": \"Vague wording and direct contradiction with the nightly batch calculation mentioned in the very next line.\",\n      \"fix\": \"Resolve the contradiction by defining an explicit latency SLA, such as: 'Alerts are queued and sent within 1 hour after the nightly usage batch job completes.'\"\n    },\n    {\n      \"quote\": \"Customers will set thresholds if we prompt them.\",\n      \"problem\": \"Untested assumption presented as fact without supporting user research, telemetry, or validation plan.\",\n      \"fix\": \"Frame as a hypothesis and define default thresholds (e.g., auto-apply 80% and 100%) so value is delivered even if users ignore prompts.\"\n    },\n    {\n      \"quote\": \"Show a banner to all users in the account when usage is over 100%.\",\n      \"problem\": \"Audience mismatch and privacy/confusion risk. The 'Users' section restricts the audience to owners and billing admins, but standard users may lack permissions or context to resolve billing issues.\",\n      \"fix\": \"Restrict in-app overage banner visibility to users with 'Owner' and 'Billing Admin' roles, or define distinct user-facing copy directing members to contact their admin.\"\n    },\n    {\n      \"quote\": \"The settings page should be intuitive.\",\n      \"problem\": \"Subjective and untestable requirement.\",\n      \"fix\": \"Specify functional requirements and success criteria for UX (e.g., 'Admins can add/edit/delete up to 5 custom percentage thresholds with validation preventing duplicate or negative values').\"\n    },\n    {\n      \"quote\": \"Email the billing admin at 80% and 100% of the plan's included usage.\",\n      \"problem\": \"Ambiguity for multi-metric plans. It is unclear how alerts behave if an account tracks multiple usage dimensions (e.g., API calls, seats, storage).\",\n      \"fix\": \"Clarify whether thresholds are configured per individual metric or aggregated, and detail email copy behavior when multiple metrics breach thresholds simultaneously.\"\n    },\n    {\n      \"quote\": \"Alert email open rate.\",\n      \"problem\": \"Metric without a baseline, target number, or clear tie to business outcomes.\",\n      \"fix\": \"Quantify target and timeframe (e.g., 'Achieve ≥40% unique open rate and ≥10% click-through rate to billing settings across alert emails during the first 60 days post-launch').\"\n    },\n    {\n      \"quote\": \"Phased: 10% of accounts, then 50%, then all, over three weeks.\",\n      \"problem\": \"Rollout plan lacks evaluation gates and rollback criteria between phases.\",\n      \"fix\": \"Add explicit stage-gate criteria (e.g., 'Hold at 10% for 7 days; promote to 50% only if email delivery rate is >98% and no critical bug reports are submitted to support').\"\n    },\n    {\n      \"quote\": \"\",\n      \"problem\": \"Missing 'Non-Goals' or 'Out of Scope' section.\",\n      \"fix\": \"Add a Non-Goals section explicitly ruling out hard usage caps, auto-upgrades to higher tiers, and automated throttling.\"\n    },\n    {\n      \"quote\": \"\",\n      \"problem\": \"Missing edge case handling for threshold updates mid-cycle.\",\n      \"fix\": \"Add requirement detailing alert behavior if an admin creates or edits a threshold for a percentage that has already been exceeded during the current billing cycle.\"\n    }\n  ]\n}"
+}

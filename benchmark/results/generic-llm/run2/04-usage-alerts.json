@@ -1,0 +1,57 @@
+{
+  "model": "gemini-3.8-flash",
+  "date": "2026-12-19",
+  "issues": [
+    {
+      "quote": "billing disputes cost us refunds every month.",
+      "problem": "Unquantified problem statement; lacks financial baseline on how much refunds and disputes actually cost.",
+      "fix": "Quantify the current baseline (e.g., 'billing disputes cost an average of $25,000 in refunds and 60 hours in support time per month')."
+    },
+    {
+      "quote": "Email the billing admin at 80% and 100% of the plan's included usage.",
+      "problem": "Ambiguity in multi-metric plans and discrepancy with defined user personas (Account owners are listed under Users but omitted here).",
+      "fix": "Clarify whether alerts go to both Account Owners and Billing Admins, and define how thresholds apply if a plan has multiple usage meters (e.g., API calls, seats, storage)."
+    },
+    {
+      "quote": "Customers will set thresholds if we prompt them.",
+      "problem": "Untested assumption without user validation or fallback defaults.",
+      "fix": "Provide standard default thresholds (e.g., 80% and 100%) out of the box and validate prompt conversion rates via user testing before launch."
+    },
+    {
+      "quote": "Alerts are sent quickly after usage crosses a threshold.",
+      "problem": "Direct contradiction with the subsequent line stating usage is calculated in a nightly batch job.",
+      "fix": "Align system architecture with alerting latency requirements: either implement event-driven near-real-time usage evaluation or adjust copy to state alerts are delivered within 24 hours via nightly processing."
+    },
+    {
+      "quote": "Show a banner to all users in the account when usage is over 100%.",
+      "problem": "Poor permission scoping and undefined UI behavior; non-billing users cannot act on billing alerts, and banner dismissibility/actions are undefined.",
+      "fix": "Restrict banner display to users with billing permissions, specify exact banner copy and CTA (e.g., 'Upgrade Plan'), and state whether the banner can be dismissed."
+    },
+    {
+      "quote": "The settings page should be intuitive.",
+      "problem": "Subjective, non-verifiable requirement.",
+      "fix": "Specify functional requirements and acceptance criteria (e.g., 'Admins can add, edit, or delete threshold percentages with a numeric input between 1-200% and test-send an alert; validated by >80% unassisted completion in usability testing')."
+    },
+    {
+      "quote": "Alert email open rate.",
+      "problem": "Success metric without a target number, baseline, or timeframe.",
+      "fix": "Add a specific target metric (e.g., 'Achieve and maintain a unique email open rate of at least 40% within 60 days of full rollout')."
+    },
+    {
+      "quote": "Phased: 10% of accounts, then 50%, then all, over three weeks.",
+      "problem": "Missing rollout gating and rollback criteria.",
+      "fix": "Define explicit criteria to advance between stages (e.g., 'Advance from 10% to 50% if alert delivery failure rate < 0.1% and no critical billing bugs are reported after 7 days')."
+    },
+    {
+      "quote": "Should alerts also go to Slack? Owner: Ravi, decision by 1 April.",
+      "problem": "Undecided scope item with no impact assessment on the launch timeline or MVP boundaries.",
+      "fix": "Explicitly state that Slack integration is deferred to Phase 2 (post-MVP) so the core email alert release is not blocked."
+    },
+    {
+      "quote": "",
+      "problem": "Missing 'Out of Scope' section (e.g., hard usage capping, automatic plan upgrades, self-service throttling).",
+      "fix": "Add an 'Out of Scope' section clarifying that hard caps, auto-upgrades, and service suspension are not included in this release."
+    }
+  ],
+  "raw": "{\n  \"issues\": [\n    {\n      \"quote\": \"billing disputes cost us refunds every month.\",\n      \"problem\": \"Unquantified problem statement; lacks financial baseline on how much refunds and disputes actually cost.\",\n      \"fix\": \"Quantify the current baseline (e.g., 'billing disputes cost an average of $25,000 in refunds and 60 hours in support time per month').\"\n    },\n    {\n      \"quote\": \"Email the billing admin at 80% and 100% of the plan's included usage.\",\n      \"problem\": \"Ambiguity in multi-metric plans and discrepancy with defined user personas (Account owners are listed under Users but omitted here).\",\n      \"fix\": \"Clarify whether alerts go to both Account Owners and Billing Admins, and define how thresholds apply if a plan has multiple usage meters (e.g., API calls, seats, storage).\"\n    },\n    {\n      \"quote\": \"Customers will set thresholds if we prompt them.\",\n      \"problem\": \"Untested assumption without user validation or fallback defaults.\",\n      \"fix\": \"Provide standard default thresholds (e.g., 80% and 100%) out of the box and validate prompt conversion rates via user testing before launch.\"\n    },\n    {\n      \"quote\": \"Alerts are sent quickly after usage crosses a threshold.\",\n      \"problem\": \"Direct contradiction with the subsequent line stating usage is calculated in a nightly batch job.\",\n      \"fix\": \"Align system architecture with alerting latency requirements: either implement event-driven near-real-time usage evaluation or adjust copy to state alerts are delivered within 24 hours via nightly processing.\"\n    },\n    {\n      \"quote\": \"Show a banner to all users in the account when usage is over 100%.\",\n      \"problem\": \"Poor permission scoping and undefined UI behavior; non-billing users cannot act on billing alerts, and banner dismissibility/actions are undefined.\",\n      \"fix\": \"Restrict banner display to users with billing permissions, specify exact banner copy and CTA (e.g., 'Upgrade Plan'), and state whether the banner can be dismissed.\"\n    },\n    {\n      \"quote\": \"The settings page should be intuitive.\",\n      \"problem\": \"Subjective, non-verifiable requirement.\",\n      \"fix\": \"Specify functional requirements and acceptance criteria (e.g., 'Admins can add, edit, or delete threshold percentages with a numeric input between 1-200% and test-send an alert; validated by >80% unassisted completion in usability testing').\"\n    },\n    {\n      \"quote\": \"Alert email open rate.\",\n      \"problem\": \"Success metric without a target number, baseline, or timeframe.\",\n      \"fix\": \"Add a specific target metric (e.g., 'Achieve and maintain a unique email open rate of at least 40% within 60 days of full rollout').\"\n    },\n    {\n      \"quote\": \"Phased: 10% of accounts, then 50%, then all, over three weeks.\",\n      \"problem\": \"Missing rollout gating and rollback criteria.\",\n      \"fix\": \"Define explicit criteria to advance between stages (e.g., 'Advance from 10% to 50% if alert delivery failure rate < 0.1% and no critical billing bugs are reported after 7 days').\"\n    },\n    {\n      \"quote\": \"Should alerts also go to Slack? Owner: Ravi, decision by 1 April.\",\n      \"problem\": \"Undecided scope item with no impact assessment on the launch timeline or MVP boundaries.\",\n      \"fix\": \"Explicitly state that Slack integration is deferred to Phase 2 (post-MVP) so the core email alert release is not blocked.\"\n    },\n    {\n      \"quote\": \"\",\n      \"problem\": \"Missing 'Out of Scope' section (e.g., hard usage capping, automatic plan upgrades, self-service throttling).\",\n      \"fix\": \"Add an 'Out of Scope' section clarifying that hard caps, auto-upgrades, and service suspension are not included in this release.\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,40 @@
+name: Benchmark
+
+on:
+  push:
+    branches: ['claude/**', 'benchmark/**']
+    paths: ['benchmark/prds/**', 'benchmark/prompt.md', 'benchmark/run_llm.js', '.github/workflows/benchmark.yml']
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Redo runs that already have results'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: PRD Lint
+        run: node benchmark/run_prdlint.js
+      - name: Generic LLM baseline
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          FORCE: ${{ inputs.force && '1' || '' }}
+        run: node benchmark/run_llm.js
+      - name: Score
+        run: node benchmark/score.js
+      - name: Save results
+        run: |
+          git config user.name "Lakshmi Prasanna"
+          git config user.email "Lakshmi.dsce@gmail.com"
+          git add benchmark/results
+          git diff --cached --quiet || (git commit -m "Benchmark results" && git push)

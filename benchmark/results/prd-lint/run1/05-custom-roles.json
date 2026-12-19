@@ -1,0 +1,30 @@
+{
+  "score": 64,
+  "issues": [
+    {
+      "quote": "We believe",
+      "problem": "Untested assumption",
+      "fix": "Add the evidence, or say how you’ll test it."
+    },
+    {
+      "quote": "user-friendly",
+      "problem": "Vague",
+      "fix": "Say what a person can do, and in how many steps."
+    },
+    {
+      "quote": "somehow",
+      "problem": "Not decided",
+      "fix": "Name who will decide and by when, or move it to open questions."
+    },
+    {
+      "quote": "Reduce over-permissioned users.",
+      "problem": "Goal with no number",
+      "fix": "Add where it is today, where it should be, and by when."
+    },
+    {
+      "quote": "TBD",
+      "problem": "Not decided",
+      "fix": "Name who will decide and by when, or move it to open questions."
+    }
+  ]
+}

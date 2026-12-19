@@ -1,0 +1,62 @@
+{
+  "model": "gemini-3.8-flash",
+  "date": "2026-12-19",
+  "issues": [
+    {
+      "quote": "When the model is confident, the draft is sent to the customer automatically.",
+      "problem": "Directly contradicts earlier statements ('The agent edits the draft and sends it. Agents can override any draft') and introduces high risk by sending unreviewed AI outputs directly to customers.",
+      "fix": "Decide whether this is an agent-assist tool or fully automated resolution. If keeping auto-send, define it as a separate feature tier, specify an exact confidence threshold (e.g., >95%), and provide an account-level opt-in toggle."
+    },
+    {
+      "quote": "When the model is confident, the draft is sent to the customer automatically.",
+      "problem": "Vague wording: 'confident' is not defined mathematically or technically.",
+      "fix": "Define how confidence is measured (e.g., calibrated model logit score >= 0.92, RAG similarity score >= 0.85) and outline fallback handling when confidence is below the threshold."
+    },
+    {
+      "quote": "The drafts should match the agent's tone seamlessly.",
+      "problem": "Subjective and untestable requirement with no technical specification for how individual or brand tone is ingested or evaluated.",
+      "fix": "Specify the mechanism (e.g., account-level tone guidelines in system prompt, or few-shot examples from historical top-rated tickets) and an evaluation rubric (e.g., human evaluation blind tests scoring tone consistency >=4/5)."
+    },
+    {
+      "quote": "The model can draw on various knowledge sources.",
+      "problem": "Ambiguous scope and untested assumptions around data sources, permissions, and indexing.",
+      "fix": "Explicitly list supported knowledge sources (e.g., public Help Center articles, approved macro templates), data freshness SLAs, and permission/access controls."
+    },
+    {
+      "quote": "Agents feel more productive.",
+      "problem": "Unquantified and unmeasured goal.",
+      "fix": "Replace with a measurable metric, such as 'Agent Net Promoter Score (aNPS) increases by 15 points' or 'Agent draft acceptance rate exceeds 65% with an average edit distance of under 30% within 30 days of launch.'"
+    },
+    {
+      "quote": "The model may include another customer's details in a draft.",
+      "problem": "Severe data leakage and compliance risk (GDPR, CCPA) identified without any mitigation strategy or technical safeguards.",
+      "fix": "Specify an automated PII anonymization/scrubbing pipeline for training and retrieval contexts, plus automated post-generation PII regex filters before showing drafts to agents."
+    },
+    {
+      "quote": "Cost per draft. We expect costs to stay low.",
+      "problem": "Vague risk with no defined financial threshold, unit economics, or margin impact targets.",
+      "fix": "Define the target cost ceiling per draft (e.g., '< $0.015 per generated draft') and establish rate limiting and caching strategies to prevent budget overruns."
+    },
+    {
+      "quote": "All Pro accounts on day one.",
+      "problem": "High-risk, big-bang deployment strategy without canary testing, beta feedback loops, or failure mitigation for an LLM feature.",
+      "fix": "Adopt a phased rollout: 1) Internal dogfooding (week 1), 2) Opt-in closed beta with 10 accounts (weeks 2–3), 3) 25% rollout (week 4), 4) 100% rollout, backed by an instant kill-switch."
+    },
+    {
+      "quote": "An LLM reads the ticket and its last 10 messages and drafts a reply.",
+      "problem": "Missing latency SLA and arbitrary context window limit that may truncate long tickets or waste tokens on short greetings.",
+      "fix": "Define a latency SLA (e.g., p95 generation time < 2.5 seconds) and specify a token-based context budget rather than a fixed message count."
+    },
+    {
+      "quote": "",
+      "problem": "Missing UI/UX specifications and agent workflow interactions (how drafts are accepted, edited, discarded, or triggered).",
+      "fix": "Add a UI/UX section detailing the draft presentation component, keyboard shortcuts (e.g., Tab to accept), and explicit reject/regenerate controls."
+    },
+    {
+      "quote": "",
+      "problem": "Missing leading indicator metrics; CSAT and median handle time are lagging indicators and influenced by many external factors.",
+      "fix": "Add operational leading metrics: Draft Generation Success Rate, Draft Acceptance Rate, and Average Edit Distance (Levenshtein distance)."
+    }
+  ],
+  "raw": "{\n  \"issues\": [\n    {\n      \"quote\": \"When the model is confident, the draft is sent to the customer automatically.\",\n      \"problem\": \"Directly contradicts earlier statements ('The agent edits the draft and sends it. Agents can override any draft') and introduces high risk by sending unreviewed AI outputs directly to customers.\",\n      \"fix\": \"Decide whether this is an agent-assist tool or fully automated resolution. If keeping auto-send, define it as a separate feature tier, specify an exact confidence threshold (e.g., >95%), and provide an account-level opt-in toggle.\"\n    },\n    {\n      \"quote\": \"When the model is confident, the draft is sent to the customer automatically.\",\n      \"problem\": \"Vague wording: 'confident' is not defined mathematically or technically.\",\n      \"fix\": \"Define how confidence is measured (e.g., calibrated model logit score >= 0.92, RAG similarity score >= 0.85) and outline fallback handling when confidence is below the threshold.\"\n    },\n    {\n      \"quote\": \"The drafts should match the agent's tone seamlessly.\",\n      \"problem\": \"Subjective and untestable requirement with no technical specification for how individual or brand tone is ingested or evaluated.\",\n      \"fix\": \"Specify the mechanism (e.g., account-level tone guidelines in system prompt, or few-shot examples from historical top-rated tickets) and an evaluation rubric (e.g., human evaluation blind tests scoring tone consistency >=4/5).\"\n    },\n    {\n      \"quote\": \"The model can draw on various knowledge sources.\",\n      \"problem\": \"Ambiguous scope and untested assumptions around data sources, permissions, and indexing.\",\n      \"fix\": \"Explicitly list supported knowledge sources (e.g., public Help Center articles, approved macro templates), data freshness SLAs, and permission/access controls.\"\n    },\n    {\n      \"quote\": \"Agents feel more productive.\",\n      \"problem\": \"Unquantified and unmeasured goal.\",\n      \"fix\": \"Replace with a measurable metric, such as 'Agent Net Promoter Score (aNPS) increases by 15 points' or 'Agent draft acceptance rate exceeds 65% with an average edit distance of under 30% within 30 days of launch.'\"\n    },\n    {\n      \"quote\": \"The model may include another customer's details in a draft.\",\n      \"problem\": \"Severe data leakage and compliance risk (GDPR, CCPA) identified without any mitigation strategy or technical safeguards.\",\n      \"fix\": \"Specify an automated PII anonymization/scrubbing pipeline for training and retrieval contexts, plus automated post-generation PII regex filters before showing drafts to agents.\"\n    },\n    {\n      \"quote\": \"Cost per draft. We expect costs to stay low.\",\n      \"problem\": \"Vague risk with no defined financial threshold, unit economics, or margin impact targets.\",\n      \"fix\": \"Define the target cost ceiling per draft (e.g., '< $0.015 per generated draft') and establish rate limiting and caching strategies to prevent budget overruns.\"\n    },\n    {\n      \"quote\": \"All Pro accounts on day one.\",\n      \"problem\": \"High-risk, big-bang deployment strategy without canary testing, beta feedback loops, or failure mitigation for an LLM feature.\",\n      \"fix\": \"Adopt a phased rollout: 1) Internal dogfooding (week 1), 2) Opt-in closed beta with 10 accounts (weeks 2–3), 3) 25% rollout (week 4), 4) 100% rollout, backed by an instant kill-switch.\"\n    },\n    {\n      \"quote\": \"An LLM reads the ticket and its last 10 messages and drafts a reply.\",\n      \"problem\": \"Missing latency SLA and arbitrary context window limit that may truncate long tickets or waste tokens on short greetings.\",\n      \"fix\": \"Define a latency SLA (e.g., p95 generation time < 2.5 seconds) and specify a token-based context budget rather than a fixed message count.\"\n    },\n    {\n      \"quote\": \"\",\n      \"problem\": \"Missing UI/UX specifications and agent workflow interactions (how drafts are accepted, edited, discarded, or triggered).\",\n      \"fix\": \"Add a UI/UX section detailing the draft presentation component, keyboard shortcuts (e.g., Tab to accept), and explicit reject/regenerate controls.\"\n    },\n    {\n      \"quote\": \"\",\n      \"problem\": \"Missing leading indicator metrics; CSAT and median handle time are lagging indicators and influenced by many external factors.\",\n      \"fix\": \"Add operational leading metrics: Draft Generation Success Rate, Draft Acceptance Rate, and Average Edit Distance (Levenshtein distance).\"\n    }\n  ]\n}"
+}

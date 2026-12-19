@@ -1,0 +1,35 @@
+{
+  "score": 64,
+  "issues": [
+    {
+      "quote": "etc",
+      "problem": "Vague",
+      "fix": "Finish the list, or say what is out of scope."
+    },
+    {
+      "quote": "real-time",
+      "problem": "Vague",
+      "fix": "Give the longest delay you would accept."
+    },
+    {
+      "quote": "robust",
+      "problem": "Vague",
+      "fix": "Name the failure it has to survive."
+    },
+    {
+      "quote": "obviously",
+      "problem": "Untested assumption",
+      "fix": "Add the evidence, or say how you’ll test it."
+    },
+    {
+      "quote": "Fewer security review escalations.",
+      "problem": "Goal with no number",
+      "fix": "Add where it is today, where it should be, and by when."
+    },
+    {
+      "quote": "will be decided",
+      "problem": "Not decided",
+      "fix": "Name who will decide and by when, or move it to open questions."
+    }
+  ]
+}

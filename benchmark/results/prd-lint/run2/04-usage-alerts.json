@@ -1,0 +1,37 @@
+{
+  "score": 64,
+  "issues": [
+    {
+      "quote": "",
+      "section": "users",
+      "problem": "Missing: Who it’s for. A feature for everyone gets designed for no one.",
+      "fix": "Add a “Who it’s for” section."
+    },
+    {
+      "quote": "",
+      "section": "nongoals",
+      "problem": "Missing: Non-goals. Scope grows to fill the gap you leave.",
+      "fix": "Add a “Non-goals” section."
+    },
+    {
+      "quote": "Customers will",
+      "problem": "Untested assumption",
+      "fix": "Add the evidence, or say how you’ll test it."
+    },
+    {
+      "quote": "quickly",
+      "problem": "Vague",
+      "fix": "Give a time."
+    },
+    {
+      "quote": "intuitive",
+      "problem": "Vague",
+      "fix": "Name the task someone should finish without help."
+    },
+    {
+      "quote": "Alert email open rate.",
+      "problem": "Goal with no number",
+      "fix": "Add where it is today, where it should be, and by when."
+    }
+  ]
+}

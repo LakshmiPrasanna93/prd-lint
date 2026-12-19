@@ -1,0 +1,57 @@
+{
+  "model": "gemini-3.8-flash",
+  "date": "2026-12-19",
+  "issues": [
+    {
+      "quote": "7. Each imported user gets a welcome email straight away.",
+      "problem": "Direct contradiction with the Non-goals section, which explicitly lists 'Sending welcome emails'.",
+      "fix": "Align on whether emails are sent. If out of scope, remove requirement 7. If in scope, remove 'Sending welcome emails' from Non-goals and define email template, deliverability triggers, and sender details."
+    },
+    {
+      "quote": "- Make onboarding easier for admins.",
+      "problem": "Unquantifiable, vague goal with no measurable success criteria or baseline.",
+      "fix": "Replace with a measurable metric, e.g., 'Reduce onboarding support tickets from 31% to under 10% within 90 days of GA' or 'Achieve a Customer Effort Score (CES) >= 4.5/5 on the import workflow'."
+    },
+    {
+      "quote": "2. Import should be fast.",
+      "problem": "Vague non-functional requirement with no measurable latency or throughput benchmark.",
+      "fix": "Define explicit performance SLAs, e.g., 'Parse and validate 5,000 rows within 10 seconds; complete background account creation within 3 minutes at p95'."
+    },
+    {
+      "quote": "4. Duplicate emails are handled as needed.",
+      "problem": "Undecided and ambiguous requirement. It fails to specify behavior for intra-file duplicates versus duplicates matching existing workspace members.",
+      "fix": "Specify deterministic behavior: 'If an email already exists in the workspace, skip the row and flag as \"Already a member\". If duplicate emails appear in the same CSV, process only the first instance and flag subsequent rows as \"Duplicate in file\". Provide a report of skipped rows.'"
+    },
+    {
+      "quote": "An admin uploads the wrong file and invites hundreds of people. Mitigation: TBD.",
+      "problem": "Unresolved risk with no mitigation strategy provided prior to implementation.",
+      "fix": "Define a concrete mitigation, such as: 'Require a final confirmation modal detailing the total number of users to be created/invited before submission, and provide a 1-click \"Cancel / Revoke Batch\" action for 15 minutes post-import.'"
+    },
+    {
+      "quote": "3. Show a preview of the first 20 rows before anything is saved.",
+      "problem": "Only previewing the first 20 rows does not clarify how errors in rows 21–5,000 are handled prior to persistence (risk of partial failures).",
+      "fix": "Require client-side or asynchronous full-file validation prior to commit. Display the 20-row preview alongside a validation summary (e.g., '4,980 valid rows, 20 invalid rows') and let admins review or export errors before saving."
+    },
+    {
+      "quote": "1. The admin uploads a CSV with name, email and role. Customers want to import from spreadsheets they already have.",
+      "problem": "Missing technical file format specifications (file size limits, character encodings, delimiters, and name structure).",
+      "fix": "Specify file constraints: 'Accept .csv files up to 10 MB, UTF-8 encoded, comma or semicolon delimited. Support combined \"Name\" or split \"First Name\" / \"Last Name\" columns with case-insensitive headers.'"
+    },
+    {
+      "quote": "",
+      "problem": "Missing seat limit and license capacity validation requirement.",
+      "fix": "Add a requirement: 'Validate available account seats before import. If row count exceeds available unassigned seats, block the import and prompt the admin to purchase additional seats or adjust the file.'"
+    },
+    {
+      "quote": "Beta for 20 accounts in March, then all accounts in April.",
+      "problem": "Missing beta exit criteria and rollout gate thresholds.",
+      "fix": "Define criteria for moving from Beta to GA, e.g., 'Beta exit requires at least 15 active accounts running imports with >= 98% import success rate and zero P0/P1 bugs.'"
+    },
+    {
+      "quote": "",
+      "problem": "Missing audit logging and permission access requirements.",
+      "fix": "Add a requirement: 'Only users with Workspace Owner or Workspace Admin permissions can access the import tool. Log all bulk import events (timestamp, admin ID, filename, total imported, total failed) in the workspace audit log.'"
+    }
+  ],
+  "raw": "{\n  \"issues\": [\n    {\n      \"quote\": \"7. Each imported user gets a welcome email straight away.\",\n      \"problem\": \"Direct contradiction with the Non-goals section, which explicitly lists 'Sending welcome emails'.\",\n      \"fix\": \"Align on whether emails are sent. If out of scope, remove requirement 7. If in scope, remove 'Sending welcome emails' from Non-goals and define email template, deliverability triggers, and sender details.\"\n    },\n    {\n      \"quote\": \"- Make onboarding easier for admins.\",\n      \"problem\": \"Unquantifiable, vague goal with no measurable success criteria or baseline.\",\n      \"fix\": \"Replace with a measurable metric, e.g., 'Reduce onboarding support tickets from 31% to under 10% within 90 days of GA' or 'Achieve a Customer Effort Score (CES) >= 4.5/5 on the import workflow'.\"\n    },\n    {\n      \"quote\": \"2. Import should be fast.\",\n      \"problem\": \"Vague non-functional requirement with no measurable latency or throughput benchmark.\",\n      \"fix\": \"Define explicit performance SLAs, e.g., 'Parse and validate 5,000 rows within 10 seconds; complete background account creation within 3 minutes at p95'.\"\n    },\n    {\n      \"quote\": \"4. Duplicate emails are handled as needed.\",\n      \"problem\": \"Undecided and ambiguous requirement. It fails to specify behavior for intra-file duplicates versus duplicates matching existing workspace members.\",\n      \"fix\": \"Specify deterministic behavior: 'If an email already exists in the workspace, skip the row and flag as \\\"Already a member\\\". If duplicate emails appear in the same CSV, process only the first instance and flag subsequent rows as \\\"Duplicate in file\\\". Provide a report of skipped rows.'\"\n    },\n    {\n      \"quote\": \"An admin uploads the wrong file and invites hundreds of people. Mitigation: TBD.\",\n      \"problem\": \"Unresolved risk with no mitigation strategy provided prior to implementation.\",\n      \"fix\": \"Define a concrete mitigation, such as: 'Require a final confirmation modal detailing the total number of users to be created/invited before submission, and provide a 1-click \\\"Cancel / Revoke Batch\\\" action for 15 minutes post-import.'\"\n    },\n    {\n      \"quote\": \"3. Show a preview of the first 20 rows before anything is saved.\",\n      \"problem\": \"Only previewing the first 20 rows does not clarify how errors in rows 21–5,000 are handled prior to persistence (risk of partial failures).\",\n      \"fix\": \"Require client-side or asynchronous full-file validation prior to commit. Display the 20-row preview alongside a validation summary (e.g., '4,980 valid rows, 20 invalid rows') and let admins review or export errors before saving.\"\n    },\n    {\n      \"quote\": \"1. The admin uploads a CSV with name, email and role. Customers want to import from spreadsheets they already have.\",\n      \"problem\": \"Missing technical file format specifications (file size limits, character encodings, delimiters, and name structure).\",\n      \"fix\": \"Specify file constraints: 'Accept .csv files up to 10 MB, UTF-8 encoded, comma or semicolon delimited. Support combined \\\"Name\\\" or split \\\"First Name\\\" / \\\"Last Name\\\" columns with case-insensitive headers.'\"\n    },\n    {\n      \"quote\": \"\",\n      \"problem\": \"Missing seat limit and license capacity validation requirement.\",\n      \"fix\": \"Add a requirement: 'Validate available account seats before import. If row count exceeds available unassigned seats, block the import and prompt the admin to purchase additional seats or adjust the file.'\"\n    },\n    {\n      \"quote\": \"Beta for 20 accounts in March, then all accounts in April.\",\n      \"problem\": \"Missing beta exit criteria and rollout gate thresholds.\",\n      \"fix\": \"Define criteria for moving from Beta to GA, e.g., 'Beta exit requires at least 15 active accounts running imports with >= 98% import success rate and zero P0/P1 bugs.'\"\n    },\n    {\n      \"quote\": \"\",\n      \"problem\": \"Missing audit logging and permission access requirements.\",\n      \"fix\": \"Add a requirement: 'Only users with Workspace Owner or Workspace Admin permissions can access the import tool. Log all bulk import events (timestamp, admin ID, filename, total imported, total failed) in the workspace audit log.'\"\n    }\n  ]\n}"
+}
