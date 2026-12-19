@@ -1,0 +1,37 @@
+{
+  "score": 64,
+  "issues": [
+    {
+      "quote": "",
+      "section": "users",
+      "problem": "Missing: Who it’s for. A feature for everyone gets designed for no one.",
+      "fix": "Add a “Who it’s for” section."
+    },
+    {
+      "quote": "",
+      "section": "ai-eval",
+      "problem": "Missing: How you’ll test the AI. It mentions AI but not how you’ll know the answers are good enough.",
+      "fix": "Add a “How you’ll test the AI” section."
+    },
+    {
+      "quote": "seamlessly",
+      "problem": "Vague",
+      "fix": "Describe the hand-off you want and what must not happen."
+    },
+    {
+      "quote": "various",
+      "problem": "Vague",
+      "fix": "List them."
+    },
+    {
+      "quote": "Agents feel more productive.",
+      "problem": "Goal with no number",
+      "fix": "Add where it is today, where it should be, and by when."
+    },
+    {
+      "quote": "We expect",
+      "problem": "Untested assumption",
+      "fix": "Add the evidence, or say how you’ll test it."
+    }
+  ]
+}

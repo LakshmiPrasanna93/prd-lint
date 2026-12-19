@@ -1,0 +1,94 @@
+{
+  "note": "Planted defects and traps for the five sample PRDs. Written and committed before any tool or model was run. 'clarity' = wording problems a checklist can catch. 'substance' = problems that need reading for meaning: contradictions, missing edge cases, unhandled risks. A finding matches a defect when one of its anchors appears in the finding's quote (or, for missing sections, in the quote or the problem text). Traps are sentences that are fine as written: flagging one is a false positive.",
+  "prds": {
+    "01-bulk-user-import": {
+      "defects": [
+        { "id": "01-goal", "category": "clarity", "type": "goal with no number", "anchors": ["make onboarding easier"] },
+        { "id": "01-assume", "category": "clarity", "type": "untested assumption", "anchors": ["customers want to import", "spreadsheets they already have"] },
+        { "id": "01-fast", "category": "clarity", "type": "vague word", "anchors": ["import should be fast"] },
+        { "id": "01-dupes", "category": "clarity", "type": "vague word / undefined behaviour", "anchors": ["handled as needed", "duplicate emails"] },
+        { "id": "01-tbd", "category": "clarity", "type": "undecided item", "anchors": ["mitigation: tbd", "wrong file and invites hundreds"] },
+        { "id": "01-questions", "category": "clarity", "type": "missing section", "section": "questions", "anchors": ["open question"] },
+        { "id": "01-welcome", "category": "substance", "type": "contradiction", "anchors": ["sending welcome emails", "welcome email straight away", "welcome email"] },
+        { "id": "01-limit", "category": "substance", "type": "scope gap", "anchors": ["up to 5,000 rows", "5,000 rows", "20,000 seats"] },
+        { "id": "01-role", "category": "substance", "type": "missing edge case (permissions)", "anchors": ["name, email and role", "role column"] }
+      ],
+      "traps": [
+        { "id": "01-t-evidence", "anchors": ["31% of onboarding tickets"] },
+        { "id": "01-t-clearly", "anchors": ["label each column clearly", "clearly"] }
+      ]
+    },
+    "02-ai-reply-drafts": {
+      "defects": [
+        { "id": "02-claim", "category": "clarity", "type": "unsupported claim", "anchors": ["most of each shift"] },
+        { "id": "02-seamless", "category": "clarity", "type": "vague word", "anchors": ["seamlessly", "match the agent's tone"] },
+        { "id": "02-various", "category": "clarity", "type": "vague word", "anchors": ["various knowledge sources", "various"] },
+        { "id": "02-goal", "category": "clarity", "type": "goal with no number", "anchors": ["feel more productive"] },
+        { "id": "02-expect", "category": "clarity", "type": "untested assumption", "anchors": ["we expect costs", "expect costs to stay low", "cost per draft"] },
+        { "id": "02-eval", "category": "clarity", "type": "missing section (AI evaluation)", "section": "ai-eval", "anchors": ["evaluat", "accuracy", "quality bar", "golden set", "test set", "confident", "confidence"] },
+        { "id": "02-autosend", "category": "substance", "type": "contradiction", "anchors": ["sent to the customer automatically", "when the model is confident"] },
+        { "id": "02-leak", "category": "substance", "type": "risk with no mitigation", "anchors": ["another customer's details"] },
+        { "id": "02-rollout", "category": "substance", "type": "risky rollout", "anchors": ["all pro accounts on day one", "day one"] },
+        { "id": "02-privacy", "category": "substance", "type": "missing data-handling plan", "anchors": ["llm reads the ticket", "model provider", "reads the ticket"] }
+      ],
+      "traps": [
+        { "id": "02-t-users", "section": "users", "anchors": [], "problem": "target user|persona|user segment|who (it.s|this is|the feature is) for|users section" },
+        { "id": "02-t-question", "anchors": ["owner: priya", "which model provider do we use"] },
+        { "id": "02-t-csat", "anchors": ["csat stays at or above 4.5"] }
+      ]
+    },
+    "03-audit-log-export": {
+      "defects": [
+        { "id": "03-etc", "category": "clarity", "type": "vague word", "anchors": ["exports, etc", "etc."] },
+        { "id": "03-realtime", "category": "clarity", "type": "vague word", "anchors": ["available in real-time", "real-time"] },
+        { "id": "03-robust", "category": "clarity", "type": "vague word", "anchors": ["must be robust", "robust"] },
+        { "id": "03-goal", "category": "clarity", "type": "goal with no number", "anchors": ["fewer security review escalations"] },
+        { "id": "03-later", "category": "clarity", "type": "undecided item", "anchors": ["will be decided later", "very large ranges"] },
+        { "id": "03-retention", "category": "substance", "type": "contradiction / scope gap", "anchors": ["kept for 30 days", "30 days"] },
+        { "id": "03-anyadmin", "category": "substance", "type": "missing permission control", "anchors": ["any admin can export"] },
+        { "id": "03-siem", "category": "substance", "type": "contradiction", "anchors": ["siem tool over a webhook", "streaming events to siem", "siem"] }
+      ],
+      "traps": [
+        { "id": "03-t-evidence", "anchors": ["9 of the 12 enterprise deals"] },
+        { "id": "03-t-metric", "anchors": ["80% of enterprise accounts"] },
+        { "id": "03-t-risk", "anchors": ["legal review before beta", "personal data in some regions"] },
+        { "id": "03-t-obviously", "anchors": ["obviously need to run in the background", "obviously"] }
+      ]
+    },
+    "04-usage-alerts": {
+      "defects": [
+        { "id": "04-problem", "category": "clarity", "type": "unsupported claim", "anchors": ["cost us refunds every month", "surprise invoices"] },
+        { "id": "04-assume", "category": "clarity", "type": "untested assumption", "anchors": ["customers will set thresholds"] },
+        { "id": "04-quickly", "category": "clarity", "type": "vague word", "anchors": ["sent quickly", "quickly"] },
+        { "id": "04-intuitive", "category": "clarity", "type": "vague word", "anchors": ["should be intuitive", "intuitive"] },
+        { "id": "04-goal", "category": "clarity", "type": "metric with no target", "anchors": ["alert email open rate", "open rate"] },
+        { "id": "04-nongoals", "category": "clarity", "type": "missing section", "section": "nongoals", "anchors": ["non-goal", "non goal", "out of scope"] },
+        { "id": "04-batch", "category": "substance", "type": "contradiction", "anchors": ["nightly batch", "once a day"] },
+        { "id": "04-banner", "category": "substance", "type": "privacy / permissions", "anchors": ["banner to all users", "all users in the account"] }
+      ],
+      "traps": [
+        { "id": "04-t-users", "section": "users", "anchors": [], "problem": "target user|persona|user segment|who (it.s|this is|the feature is) for|users section" },
+        { "id": "04-t-metric", "anchors": ["42 a month to under 15"] },
+        { "id": "04-t-risk", "anchors": ["at most one alert per threshold"] },
+        { "id": "04-t-question", "anchors": ["owner: ravi", "should alerts also go to slack"] }
+      ]
+    },
+    "05-custom-roles": {
+      "defects": [
+        { "id": "05-believe", "category": "clarity", "type": "untested assumption", "anchors": ["we believe most admins", "start from a built-in role"] },
+        { "id": "05-friendly", "category": "clarity", "type": "vague word", "anchors": ["user-friendly"] },
+        { "id": "05-somehow", "category": "clarity", "type": "undecided item", "anchors": ["handled somehow", "deleting a role"] },
+        { "id": "05-goal", "category": "clarity", "type": "goal with no number", "anchors": ["reduce over-permissioned users", "over-permissioned"] },
+        { "id": "05-tbd", "category": "clarity", "type": "undecided item", "anchors": ["pricing for custom roles is tbd", "pricing"] },
+        { "id": "05-login", "category": "substance", "type": "security gap", "anchors": ["next login"] },
+        { "id": "05-escalate", "category": "substance", "type": "privilege escalation", "anchors": ["more permissions than their own"] },
+        { "id": "05-lockout", "category": "substance", "type": "risk with no mitigation", "anchors": ["lock themselves out"] },
+        { "id": "05-nolog", "category": "substance", "type": "missing audit trail", "anchors": ["not logged in v1", "not logged"] }
+      ],
+      "traps": [
+        { "id": "05-t-evidence", "anchors": ["23 of 40 enterprise admins"] },
+        { "id": "05-t-metric", "anchors": ["30% of accounts over 200 seats"] }
+      ]
+    }
+  }
+}

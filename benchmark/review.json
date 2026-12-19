@@ -1,0 +1,61 @@
+{
+  "generic-llm": {
+    "run1/01-bulk-user-import | 3. show a preview of the first 20 rows b | only previewing the first 20 rows does not clarify how error": "valid",
+    "run1/01-bulk-user-import | 1. the admin uploads a csv with name, em | missing technical file format specifications (file size limi": "valid",
+    "run1/01-bulk-user-import |  | missing seat limit and license capacity validation requireme": "valid",
+    "run1/01-bulk-user-import | beta for 20 accounts in march, then all  | missing beta exit criteria and rollout gate thresholds.": "generic",
+    "run1/01-bulk-user-import |  | missing audit logging and permission access requirements.": "valid",
+    "run1/02-ai-reply-drafts | support agents and team leads at account | team leads are listed as target users, but their specific wo": "valid",
+    "run1/02-ai-reply-drafts | an llm reads the ticket and its last 10  | the arbitrary 10-message truncation may omit the initial pro": "valid",
+    "run1/02-ai-reply-drafts |  | missing non-functional requirements and service level agreem": "generic",
+    "run1/02-ai-reply-drafts |  | missing data privacy, security, and compliance requirements ": "02-privacy",
+    "run1/02-ai-reply-drafts |  | missing ui/ux specifications for how the draft is presented ": "generic",
+    "run1/03-audit-log-export | each event records who did what, when, a | incomplete schema definition missing critical audit fields (": "valid",
+    "run1/03-audit-log-export | beta behind a feature flag for 10 enterp | missing beta success criteria, duration, and guardrails requ": "generic",
+    "run1/03-audit-log-export |  | missing security and data governance requirements for export": "valid",
+    "run1/04-usage-alerts | alerts are sent quickly after usage cros | vague wording and direct contradiction with the nightly batc": [
+      "04-quickly",
+      "04-batch"
+    ],
+    "run1/04-usage-alerts | email the billing admin at 80% and 100%  | ambiguity for multi-metric plans. it is unclear how alerts b": "valid",
+    "run1/04-usage-alerts | phased: 10% of accounts, then 50%, then  | rollout plan lacks evaluation gates and rollback criteria be": "generic",
+    "run1/04-usage-alerts |  | missing edge case handling for threshold updates mid-cycle.": "valid",
+    "run1/05-custom-roles |  | missing capacity and scalability constraints on how many cus": "generic",
+    "run2/01-bulk-user-import | beta for 20 accounts in march, then all  | missing exit criteria and qualification criteria for moving ": "generic",
+    "run2/01-bulk-user-import |  | missing specification for seat capacity and billing limits w": "valid",
+    "run2/01-bulk-user-import |  | missing error handling and validation section (e.g., malform": "generic",
+    "run2/02-ai-reply-drafts | an llm reads the ticket and its last 10  | missing latency sla and arbitrary context window limit that ": "valid",
+    "run2/02-ai-reply-drafts |  | missing ui/ux specifications and agent workflow interactions": "generic",
+    "run2/02-ai-reply-drafts |  | missing leading indicator metrics; csat and median handle ti": "valid",
+    "run2/03-audit-log-export | beta behind a feature flag for 10 enterp | missing beta exit criteria and rollout guardrails.": "generic",
+    "run2/03-audit-log-export |  | missing access control and self-auditing requirements: does ": "03-anyadmin",
+    "run2/03-audit-log-export |  | missing ui/ux and delivery flow specification (in-app downlo": "generic",
+    "run2/04-usage-alerts | email the billing admin at 80% and 100%  | ambiguity in multi-metric plans and discrepancy with defined": "valid",
+    "run2/04-usage-alerts | alerts are sent quickly after usage cros | direct contradiction with the subsequent line stating usage ": [
+      "04-quickly",
+      "04-batch"
+    ],
+    "run2/04-usage-alerts | phased: 10% of accounts, then 50%, then  | missing rollout gating and rollback criteria.": "generic",
+    "run2/05-custom-roles |  | missing functional constraint regarding maximum limits for c": "generic",
+    "run3/01-bulk-user-import | beta for 20 accounts in march, then all  | missing release exit/readiness criteria to determine whether": "generic",
+    "run3/01-bulk-user-import | the file can have up to 5,000 rows. | missing file-level specifications such as maximum file size ": "valid",
+    "run3/01-bulk-user-import |  | missing license and seat limit handling. the prd does not de": "valid",
+    "run3/01-bulk-user-import |  | missing error handling and validation specifications (e.g., ": "01-role",
+    "run3/01-bulk-user-import |  | missing security, audit, and permissions requirements for bu": "valid",
+    "run3/02-ai-reply-drafts | support agents and team leads at account | undefined user persona requirements; does not specify how te": "valid",
+    "run3/02-ai-reply-drafts | an llm reads the ticket and its last 10  | arbitrary context limit ('last 10 messages') that ignores to": "valid",
+    "run3/02-ai-reply-drafts | the agent edits the draft and sends it.  | direct contradiction with the auto-send feature described tw": "02-autosend",
+    "run3/02-ai-reply-drafts |  | missing core product usage and quality metrics (acceptance r": "02-eval",
+    "run3/02-ai-reply-drafts |  | missing non-functional requirements (nfrs) regarding latency": "generic",
+    "run3/03-audit-log-export | beta behind a feature flag for 10 enterp | missing beta duration and quantitative exit criteria for pro": "generic",
+    "run3/04-usage-alerts | email the billing admin at 80% and 100%  | inconsistent recipient targeting. 'users' mentions account o": "valid",
+    "run3/04-usage-alerts | alerts are sent quickly after usage cros | direct contradiction with the subsequent bullet ('usage is c": [
+      "04-quickly",
+      "04-batch"
+    ],
+    "run3/04-usage-alerts |  | missing key success metric: total dollar amount refunded due": "valid",
+    "run3/04-usage-alerts | phased: 10% of accounts, then 50%, then  | rollout plan lacks gating criteria, monitoring metrics, and ": "generic",
+    "run3/05-custom-roles |  | missing permission dependency model: individual permissions ": "valid",
+    "run3/05-custom-roles |  | missing guardrails and capacity limits on the number of cust": "generic"
+  }
+}

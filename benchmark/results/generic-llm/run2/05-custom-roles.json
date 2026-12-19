@@ -1,0 +1,57 @@
+{
+  "model": "gemini-3.8-flash",
+  "date": "2026-12-19",
+  "issues": [
+    {
+      "quote": "We believe most admins will start from a built-in role.",
+      "problem": "Untested assumption used as a rationale for core product behavior without empirical validation.",
+      "fix": "Validate this assumption through prototype usability testing or user interviews before finalizing the role creation flow."
+    },
+    {
+      "quote": "Changes apply at each user's next login.",
+      "problem": "Security risk. If an admin revokes permissions from a compromised or terminated user, the user maintains elevated access until their session expires or they log out.",
+      "fix": "Implement real-time permission evaluation or invalidate active user sessions immediately upon role modification."
+    },
+    {
+      "quote": "Admins can create a role with more permissions than their own.",
+      "problem": "Privilege escalation security vulnerability. A user could grant permissions they do not possess, effectively escalating their own privileges.",
+      "fix": "Enforce authorization logic preventing users from assigning or managing permissions that they do not personally hold, or restrict custom role management exclusively to the Owner."
+    },
+    {
+      "quote": "The permission list must be user-friendly.",
+      "problem": "Vague and untestable requirement with no measurable acceptance criteria.",
+      "fix": "Specify UI requirements such as categorizing the 60 permissions by functional area, providing search and filter capabilities, and including explanatory tooltips for each permission."
+    },
+    {
+      "quote": "Deleting a role that is still assigned to users is handled somehow.",
+      "problem": "Undecided requirement and unresolved edge case.",
+      "fix": "Define the behavior explicitly: either prevent deletion while users are assigned to the role, or require the admin to select a reassignment target role before confirming deletion."
+    },
+    {
+      "quote": "Role changes are not logged in v1.",
+      "problem": "Enterprise compliance gap. Enterprise IT customers require audit logging for RBAC changes to satisfy SOC 2, ISO 27001, and other regulatory frameworks.",
+      "fix": "Move audit logging for role creation, modification, assignment, and deletion into the v1 MVP scope."
+    },
+    {
+      "quote": "Reduce over-permissioned users.",
+      "problem": "Goal without a baseline, measurable metric, or definition of what constitutes an 'over-permissioned' user.",
+      "fix": "Define a specific metric, such as: 'Reduce the total number of users assigned the default Admin role by 40% across target accounts within 90 days of launch.'"
+    },
+    {
+      "quote": "Admins lock themselves out by removing their own admin permission.",
+      "problem": "Identified risk lacks a mitigation strategy.",
+      "fix": "Add a system constraint that prevents admins from revoking their own administrative permissions and requires at least one active user with role-management permissions per account."
+    },
+    {
+      "quote": "Pricing for custom roles is TBD.",
+      "problem": "Undecided item that contradicts the Rollout section, which already specifies that the feature is on the 'Enterprise plan only'.",
+      "fix": "Resolve whether custom roles are an included feature of the Enterprise tier or a paid add-on, and align the Rollout and Pricing sections accordingly."
+    },
+    {
+      "quote": "",
+      "problem": "Missing functional constraint regarding maximum limits for custom roles per tenant.",
+      "fix": "Add a requirement defining tenant limits (e.g., 'Each account can create up to 50 custom roles') to prevent database bloat and UI performance issues."
+    }
+  ],
+  "raw": "{\"issues\":[{\"quote\":\"We believe most admins will start from a built-in role.\",\"problem\":\"Untested assumption used as a rationale for core product behavior without empirical validation.\",\"fix\":\"Validate this assumption through prototype usability testing or user interviews before finalizing the role creation flow.\"},{\"quote\":\"Changes apply at each user's next login.\",\"problem\":\"Security risk. If an admin revokes permissions from a compromised or terminated user, the user maintains elevated access until their session expires or they log out.\",\"fix\":\"Implement real-time permission evaluation or invalidate active user sessions immediately upon role modification.\"},{\"quote\":\"Admins can create a role with more permissions than their own.\",\"problem\":\"Privilege escalation security vulnerability. A user could grant permissions they do not possess, effectively escalating their own privileges.\",\"fix\":\"Enforce authorization logic preventing users from assigning or managing permissions that they do not personally hold, or restrict custom role management exclusively to the Owner.\"},{\"quote\":\"The permission list must be user-friendly.\",\"problem\":\"Vague and untestable requirement with no measurable acceptance criteria.\",\"fix\":\"Specify UI requirements such as categorizing the 60 permissions by functional area, providing search and filter capabilities, and including explanatory tooltips for each permission.\"},{\"quote\":\"Deleting a role that is still assigned to users is handled somehow.\",\"problem\":\"Undecided requirement and unresolved edge case.\",\"fix\":\"Define the behavior explicitly: either prevent deletion while users are assigned to the role, or require the admin to select a reassignment target role before confirming deletion.\"},{\"quote\":\"Role changes are not logged in v1.\",\"problem\":\"Enterprise compliance gap. Enterprise IT customers require audit logging for RBAC changes to satisfy SOC 2, ISO 27001, and other regulatory frameworks.\",\"fix\":\"Move audit logging for role creation, modification, assignment, and deletion into the v1 MVP scope.\"},{\"quote\":\"Reduce over-permissioned users.\",\"problem\":\"Goal without a baseline, measurable metric, or definition of what constitutes an 'over-permissioned' user.\",\"fix\":\"Define a specific metric, such as: 'Reduce the total number of users assigned the default Admin role by 40% across target accounts within 90 days of launch.'\"},{\"quote\":\"Admins lock themselves out by removing their own admin permission.\",\"problem\":\"Identified risk lacks a mitigation strategy.\",\"fix\":\"Add a system constraint that prevents admins from revoking their own administrative permissions and requires at least one active user with role-management permissions per account.\"},{\"quote\":\"Pricing for custom roles is TBD.\",\"problem\":\"Undecided item that contradicts the Rollout section, which already specifies that the feature is on the 'Enterprise plan only'.\",\"fix\":\"Resolve whether custom roles are an included feature of the Enterprise tier or a paid add-on, and align the Rollout and Pricing sections accordingly.\"},{\"quote\":\"\",\"problem\":\"Missing functional constraint regarding maximum limits for custom roles per tenant.\",\"fix\":\"Add a requirement defining tenant limits (e.g., 'Each account can create up to 50 custom roles') to prevent database bloat and UI performance issues.\"}]}"
+}

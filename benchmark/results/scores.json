@@ -1,0 +1,411 @@
+{
+  "generic-llm": {
+    "runs": 3,
+    "recall": 0.8636363636363636,
+    "recallClarity": 0.8809523809523809,
+    "recallSubstance": 0.8333333333333334,
+    "recallAnyRun": 0.9318181818181818,
+    "findingsPerRun": 53.666666666666664,
+    "trapHitsPerRun": 2,
+    "noisePerRun": 0,
+    "validExtrasPerRun": 7.333333333333333,
+    "genericExtrasPerRun": 6,
+    "unreviewedPerRun": 0,
+    "precision": 0.9630949367499398,
+    "consistencyJaccard": 0.9059259259259259,
+    "stableShare": 0.8536585365853658,
+    "withFix": 1,
+    "tailoredFix": 0.8325771884390963,
+    "perRun": [
+      {
+        "run": "run1",
+        "findings": 53,
+        "matched": 37,
+        "dupes": 0,
+        "traps": 1,
+        "valid": 10,
+        "generic": 6,
+        "noise": 0,
+        "unreviewed": 0,
+        "clarity": 24,
+        "substance": 13,
+        "withFix": 53,
+        "tailored": 47
+      },
+      {
+        "run": "run2",
+        "findings": 51,
+        "matched": 37,
+        "dupes": 2,
+        "traps": 2,
+        "valid": 4,
+        "generic": 7,
+        "noise": 0,
+        "unreviewed": 0,
+        "clarity": 24,
+        "substance": 13,
+        "withFix": 51,
+        "tailored": 41
+      },
+      {
+        "run": "run3",
+        "findings": 57,
+        "matched": 40,
+        "dupes": 2,
+        "traps": 3,
+        "valid": 8,
+        "generic": 5,
+        "noise": 0,
+        "unreviewed": 0,
+        "clarity": 26,
+        "substance": 14,
+        "withFix": 57,
+        "tailored": 46
+      }
+    ],
+    "perPrd": {
+      "01-bulk-user-import": [
+        [
+          "01-dupes",
+          "01-fast",
+          "01-goal",
+          "01-tbd",
+          "01-welcome"
+        ],
+        [
+          "01-dupes",
+          "01-fast",
+          "01-goal",
+          "01-tbd",
+          "01-welcome"
+        ],
+        [
+          "01-dupes",
+          "01-fast",
+          "01-goal",
+          "01-role",
+          "01-tbd",
+          "01-welcome"
+        ]
+      ],
+      "02-ai-reply-drafts": [
+        [
+          "02-autosend",
+          "02-claim",
+          "02-expect",
+          "02-goal",
+          "02-privacy",
+          "02-rollout",
+          "02-seamless",
+          "02-various"
+        ],
+        [
+          "02-autosend",
+          "02-expect",
+          "02-goal",
+          "02-leak",
+          "02-rollout",
+          "02-seamless",
+          "02-various"
+        ],
+        [
+          "02-autosend",
+          "02-claim",
+          "02-eval",
+          "02-expect",
+          "02-goal",
+          "02-leak",
+          "02-rollout",
+          "02-seamless",
+          "02-various"
+        ]
+      ],
+      "03-audit-log-export": [
+        [
+          "03-anyadmin",
+          "03-etc",
+          "03-goal",
+          "03-later",
+          "03-realtime",
+          "03-retention",
+          "03-robust",
+          "03-siem"
+        ],
+        [
+          "03-anyadmin",
+          "03-etc",
+          "03-goal",
+          "03-later",
+          "03-realtime",
+          "03-retention",
+          "03-robust",
+          "03-siem"
+        ],
+        [
+          "03-anyadmin",
+          "03-etc",
+          "03-goal",
+          "03-later",
+          "03-realtime",
+          "03-retention",
+          "03-robust",
+          "03-siem"
+        ]
+      ],
+      "04-usage-alerts": [
+        [
+          "04-assume",
+          "04-banner",
+          "04-batch",
+          "04-goal",
+          "04-intuitive",
+          "04-nongoals",
+          "04-problem",
+          "04-quickly"
+        ],
+        [
+          "04-assume",
+          "04-banner",
+          "04-batch",
+          "04-goal",
+          "04-intuitive",
+          "04-nongoals",
+          "04-problem",
+          "04-quickly"
+        ],
+        [
+          "04-assume",
+          "04-banner",
+          "04-batch",
+          "04-goal",
+          "04-intuitive",
+          "04-nongoals",
+          "04-problem",
+          "04-quickly"
+        ]
+      ],
+      "05-custom-roles": [
+        [
+          "05-escalate",
+          "05-friendly",
+          "05-goal",
+          "05-lockout",
+          "05-login",
+          "05-nolog",
+          "05-somehow",
+          "05-tbd"
+        ],
+        [
+          "05-believe",
+          "05-escalate",
+          "05-friendly",
+          "05-goal",
+          "05-lockout",
+          "05-login",
+          "05-nolog",
+          "05-somehow",
+          "05-tbd"
+        ],
+        [
+          "05-believe",
+          "05-escalate",
+          "05-friendly",
+          "05-goal",
+          "05-lockout",
+          "05-login",
+          "05-nolog",
+          "05-somehow",
+          "05-tbd"
+        ]
+      ]
+    },
+    "unreviewed": []
+  },
+  "prd-lint": {
+    "runs": 3,
+    "recall": 0.5909090909090909,
+    "recallClarity": 0.9285714285714285,
+    "recallSubstance": 0,
+    "recallAnyRun": 0.5909090909090909,
+    "findingsPerRun": 30,
+    "trapHitsPerRun": 4,
+    "noisePerRun": 0,
+    "validExtrasPerRun": 0,
+    "genericExtrasPerRun": 0,
+    "unreviewedPerRun": 0,
+    "precision": 0.8666666666666667,
+    "consistencyJaccard": 1,
+    "stableShare": 1,
+    "withFix": 1,
+    "tailoredFix": 0.10000000000000002,
+    "perRun": [
+      {
+        "run": "run1",
+        "findings": 30,
+        "matched": 26,
+        "dupes": 0,
+        "traps": 4,
+        "valid": 0,
+        "generic": 0,
+        "noise": 0,
+        "unreviewed": 0,
+        "clarity": 26,
+        "substance": 0,
+        "withFix": 30,
+        "tailored": 3
+      },
+      {
+        "run": "run2",
+        "findings": 30,
+        "matched": 26,
+        "dupes": 0,
+        "traps": 4,
+        "valid": 0,
+        "generic": 0,
+        "noise": 0,
+        "unreviewed": 0,
+        "clarity": 26,
+        "substance": 0,
+        "withFix": 30,
+        "tailored": 3
+      },
+      {
+        "run": "run3",
+        "findings": 30,
+        "matched": 26,
+        "dupes": 0,
+        "traps": 4,
+        "valid": 0,
+        "generic": 0,
+        "noise": 0,
+        "unreviewed": 0,
+        "clarity": 26,
+        "substance": 0,
+        "withFix": 30,
+        "tailored": 3
+      }
+    ],
+    "perPrd": {
+      "01-bulk-user-import": [
+        [
+          "01-assume",
+          "01-dupes",
+          "01-fast",
+          "01-goal",
+          "01-questions",
+          "01-tbd"
+        ],
+        [
+          "01-assume",
+          "01-dupes",
+          "01-fast",
+          "01-goal",
+          "01-questions",
+          "01-tbd"
+        ],
+        [
+          "01-assume",
+          "01-dupes",
+          "01-fast",
+          "01-goal",
+          "01-questions",
+          "01-tbd"
+        ]
+      ],
+      "02-ai-reply-drafts": [
+        [
+          "02-eval",
+          "02-expect",
+          "02-goal",
+          "02-seamless",
+          "02-various"
+        ],
+        [
+          "02-eval",
+          "02-expect",
+          "02-goal",
+          "02-seamless",
+          "02-various"
+        ],
+        [
+          "02-eval",
+          "02-expect",
+          "02-goal",
+          "02-seamless",
+          "02-various"
+        ]
+      ],
+      "03-audit-log-export": [
+        [
+          "03-etc",
+          "03-goal",
+          "03-later",
+          "03-realtime",
+          "03-robust"
+        ],
+        [
+          "03-etc",
+          "03-goal",
+          "03-later",
+          "03-realtime",
+          "03-robust"
+        ],
+        [
+          "03-etc",
+          "03-goal",
+          "03-later",
+          "03-realtime",
+          "03-robust"
+        ]
+      ],
+      "04-usage-alerts": [
+        [
+          "04-assume",
+          "04-goal",
+          "04-intuitive",
+          "04-nongoals",
+          "04-quickly"
+        ],
+        [
+          "04-assume",
+          "04-goal",
+          "04-intuitive",
+          "04-nongoals",
+          "04-quickly"
+        ],
+        [
+          "04-assume",
+          "04-goal",
+          "04-intuitive",
+          "04-nongoals",
+          "04-quickly"
+        ]
+      ],
+      "05-custom-roles": [
+        [
+          "05-believe",
+          "05-friendly",
+          "05-goal",
+          "05-somehow",
+          "05-tbd"
+        ],
+        [
+          "05-believe",
+          "05-friendly",
+          "05-goal",
+          "05-somehow",
+          "05-tbd"
+        ],
+        [
+          "05-believe",
+          "05-friendly",
+          "05-goal",
+          "05-somehow",
+          "05-tbd"
+        ]
+      ]
+    },
+    "unreviewed": []
+  },
+  "combined": 0.9318181818181818
+}

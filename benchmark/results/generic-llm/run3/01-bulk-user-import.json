@@ -1,0 +1,57 @@
+{
+  "model": "gemini-3.8-flash",
+  "date": "2026-12-19",
+  "issues": [
+    {
+      "quote": "Make onboarding easier for admins.",
+      "problem": "Vague and unmeasurable goal with no quantitative baseline or target.",
+      "fix": "Replace with a measurable metric, e.g., 'Reduce onboarding-related support tickets from 31% to under 10% by end of Q3' or 'Achieve a Customer Effort Score (CES) >= 4.5/5 on bulk import.'"
+    },
+    {
+      "quote": "Import should be fast.",
+      "problem": "Subjective and non-testable requirement without a defined performance SLA.",
+      "fix": "Specify a concrete SLA, e.g., 'Parse and validate 5,000 rows within 10 seconds; complete background account creation within 60 seconds.'"
+    },
+    {
+      "quote": "Duplicate emails are handled as needed.",
+      "problem": "Undecided requirement that leaves expected system behavior completely unspecified for duplicates within the CSV and existing accounts.",
+      "fix": "Specify exact duplicate rules, e.g., 'If an email already exists in the workspace, skip the row and report it in the summary; if an email is duplicated within the file itself, import the first instance and flag subsequent rows as errors.'"
+    },
+    {
+      "quote": "Each imported user gets a welcome email straight away.",
+      "problem": "Direct contradiction with the Non-goals section, which explicitly lists 'Sending welcome emails'.",
+      "fix": "Resolve the contradiction: either remove 'Sending welcome emails' from Non-goals, or remove Requirement 7 and specify that users are created in a pending state without dispatching invitation emails."
+    },
+    {
+      "quote": "Mitigation: TBD.",
+      "problem": "Unresolved risk item left as a placeholder without a concrete mitigation plan.",
+      "fix": "Define a mitigation, e.g., 'Require typing the target row count to confirm before execution (e.g., \"Type 450 to proceed\") and provide a 1-hour batch undo/revoke action in the admin console.'"
+    },
+    {
+      "quote": "Beta for 20 accounts in March, then all accounts in April.",
+      "problem": "Missing release exit/readiness criteria to determine whether the beta is successful enough to proceed to general availability.",
+      "fix": "Define go/no-go criteria, e.g., 'GA rollout proceeds only if beta achieves >=95% import success rate with zero P0/P1 bugs and positive feedback from at least 15 of 20 accounts.'"
+    },
+    {
+      "quote": "The file can have up to 5,000 rows.",
+      "problem": "Missing file-level specifications such as maximum file size (MB), supported character encoding (e.g., UTF-8), and delimiter types (comma, semicolon, tab).",
+      "fix": "Specify file constraints: 'Accept UTF-8 encoded .csv files up to 10MB using comma or semicolon delimiters.'"
+    },
+    {
+      "quote": "",
+      "problem": "Missing license and seat limit handling. The PRD does not define behavior when an import exceeds the workspace's available seat capacity.",
+      "fix": "Add a requirement: 'Validate total import count against remaining paid seats; if the import exceeds available seats, halt the import and present the admin with an option to purchase additional seats or trim the CSV.'"
+    },
+    {
+      "quote": "",
+      "problem": "Missing error handling and validation specifications (e.g., invalid email formats, unrecognized roles, missing required fields) and whether imports fail atomically or partially.",
+      "fix": "Add an error-handling section: 'Perform row-level validation prior to commit. Allow partial imports of valid rows, and generate a downloadable error CSV highlighting failed rows alongside specific error reasons.'"
+    },
+    {
+      "quote": "",
+      "problem": "Missing security, audit, and permissions requirements for bulk user management.",
+      "fix": "Add a requirement: 'Restrict bulk import functionality strictly to users with the Workspace Admin role, and record an audit log event containing admin ID, timestamp, filename, total imported, and failure counts.'"
+    }
+  ],
+  "raw": "{\n  \"issues\": [\n    {\n      \"quote\": \"Make onboarding easier for admins.\",\n      \"problem\": \"Vague and unmeasurable goal with no quantitative baseline or target.\",\n      \"fix\": \"Replace with a measurable metric, e.g., 'Reduce onboarding-related support tickets from 31% to under 10% by end of Q3' or 'Achieve a Customer Effort Score (CES) >= 4.5/5 on bulk import.'\"\n    },\n    {\n      \"quote\": \"Import should be fast.\",\n      \"problem\": \"Subjective and non-testable requirement without a defined performance SLA.\",\n      \"fix\": \"Specify a concrete SLA, e.g., 'Parse and validate 5,000 rows within 10 seconds; complete background account creation within 60 seconds.'\"\n    },\n    {\n      \"quote\": \"Duplicate emails are handled as needed.\",\n      \"problem\": \"Undecided requirement that leaves expected system behavior completely unspecified for duplicates within the CSV and existing accounts.\",\n      \"fix\": \"Specify exact duplicate rules, e.g., 'If an email already exists in the workspace, skip the row and report it in the summary; if an email is duplicated within the file itself, import the first instance and flag subsequent rows as errors.'\"\n    },\n    {\n      \"quote\": \"Each imported user gets a welcome email straight away.\",\n      \"problem\": \"Direct contradiction with the Non-goals section, which explicitly lists 'Sending welcome emails'.\",\n      \"fix\": \"Resolve the contradiction: either remove 'Sending welcome emails' from Non-goals, or remove Requirement 7 and specify that users are created in a pending state without dispatching invitation emails.\"\n    },\n    {\n      \"quote\": \"Mitigation: TBD.\",\n      \"problem\": \"Unresolved risk item left as a placeholder without a concrete mitigation plan.\",\n      \"fix\": \"Define a mitigation, e.g., 'Require typing the target row count to confirm before execution (e.g., \\\"Type 450 to proceed\\\") and provide a 1-hour batch undo/revoke action in the admin console.'\"\n    },\n    {\n      \"quote\": \"Beta for 20 accounts in March, then all accounts in April.\",\n      \"problem\": \"Missing release exit/readiness criteria to determine whether the beta is successful enough to proceed to general availability.\",\n      \"fix\": \"Define go/no-go criteria, e.g., 'GA rollout proceeds only if beta achieves >=95% import success rate with zero P0/P1 bugs and positive feedback from at least 15 of 20 accounts.'\"\n    },\n    {\n      \"quote\": \"The file can have up to 5,000 rows.\",\n      \"problem\": \"Missing file-level specifications such as maximum file size (MB), supported character encoding (e.g., UTF-8), and delimiter types (comma, semicolon, tab).\",\n      \"fix\": \"Specify file constraints: 'Accept UTF-8 encoded .csv files up to 10MB using comma or semicolon delimiters.'\"\n    },\n    {\n      \"quote\": \"\",\n      \"problem\": \"Missing license and seat limit handling. The PRD does not define behavior when an import exceeds the workspace's available seat capacity.\",\n      \"fix\": \"Add a requirement: 'Validate total import count against remaining paid seats; if the import exceeds available seats, halt the import and present the admin with an option to purchase additional seats or trim the CSV.'\"\n    },\n    {\n      \"quote\": \"\",\n      \"problem\": \"Missing error handling and validation specifications (e.g., invalid email formats, unrecognized roles, missing required fields) and whether imports fail atomically or partially.\",\n      \"fix\": \"Add an error-handling section: 'Perform row-level validation prior to commit. Allow partial imports of valid rows, and generate a downloadable error CSV highlighting failed rows alongside specific error reasons.'\"\n    },\n    {\n      \"quote\": \"\",\n      \"problem\": \"Missing security, audit, and permissions requirements for bulk user management.\",\n      \"fix\": \"Add a requirement: 'Restrict bulk import functionality strictly to users with the Workspace Admin role, and record an audit log event containing admin ID, timestamp, filename, total imported, and failure counts.'\"\n    }\n  ]\n}"
+}

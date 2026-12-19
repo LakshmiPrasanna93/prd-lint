@@ -1,0 +1,77 @@
+{
+  "model": "gemini-3.8-flash",
+  "date": "2026-12-19",
+  "issues": [
+    {
+      "quote": "Agents spend most of each shift typing answers to questions that have been answered before.",
+      "problem": "Vague problem statement without baseline quantitative data or evidence.",
+      "fix": "Include concrete baseline data, e.g., 'Internal audit shows agents spend 65% of shift time typing responses, 40% of which match existing FAQ macros.'"
+    },
+    {
+      "quote": "Support agents and team leads at accounts on the Pro plan.",
+      "problem": "Undefined user persona requirements; does not specify how team lead needs and permissions differ from frontline agents.",
+      "fix": "Clarify specific user personas and roles, e.g., 'Agents use drafts to reply; Team Leads configure tone settings, access usage analytics, and manage approval thresholds.'"
+    },
+    {
+      "quote": "An LLM reads the ticket and its last 10 messages and drafts a reply.",
+      "problem": "Arbitrary context limit ('last 10 messages') that ignores token limits, internal notes vs. public replies, attachments, and ticket metadata.",
+      "fix": "Specify context inclusion rules, including token budget limits, inclusion/exclusion of internal private notes, metadata (e.g., ticket category, priority), and handling of attachments."
+    },
+    {
+      "quote": "The agent edits the draft and sends it. Agents can override any draft.",
+      "problem": "Direct contradiction with the auto-send feature described two paragraphs later.",
+      "fix": "Clarify product mode: designate whether this is strictly human-in-the-loop copilot or if autonomous sending is an optional, advanced setting disabled by default."
+    },
+    {
+      "quote": "The drafts should match the agent's tone seamlessly.",
+      "problem": "Subjective and untestable requirement ('seamlessly', 'agent's tone').",
+      "fix": "Replace with defined style guidelines, e.g., 'Drafts must align with brand voice guidelines (empathic, professional, concise) with agent-selectable tone presets (Formal, Casual, Technical).'"
+    },
+    {
+      "quote": "The model can draw on various knowledge sources.",
+      "problem": "Vague technical and architectural scope with no defined boundaries for data retrieval (RAG).",
+      "fix": "List explicit allowed knowledge sources (e.g., 'Public Help Center documentation, approved macro snippets, and sanitized historical tickets resolved in the past 12 months')."
+    },
+    {
+      "quote": "When the model is confident, the draft is sent to the customer automatically.",
+      "problem": "No definition of 'confident', no error handling/undo mechanism, and introduces massive hallucination risk into customer-facing communication.",
+      "fix": "Remove auto-send from V1 scope, or define an explicit threshold (e.g., 'model confidence score > 0.95 on intent classification for low-risk tier 1 inquiries') with an undo window."
+    },
+    {
+      "quote": "Agents feel more productive.",
+      "problem": "Unquantified and unmeasurable success metric.",
+      "fix": "Replace with a measurable KPI, e.g., '>= 75% positive score on a 30-day post-launch Agent Productivity CSAT survey' and 'Draft acceptance rate >= 60% without full rewrite.'"
+    },
+    {
+      "quote": "",
+      "problem": "Missing core product usage and quality metrics (acceptance rate, edit distance, hallucination rate).",
+      "fix": "Add metrics: 'Draft acceptance rate >= 55%', 'Median edit distance (Levenshtein) <= 30%', and 'Negative customer feedback regarding incorrect AI info < 1%'."
+    },
+    {
+      "quote": "The model may include another customer's details in a draft.",
+      "problem": "Critical security and PII/GDPR privacy risk identified with zero mitigation strategy.",
+      "fix": "Add explicit mitigation controls: 'Implement automated PII masking/redaction on ticket context before ingestion, and establish tenant-isolated RAG index partitions.'"
+    },
+    {
+      "quote": "Cost per draft. We expect costs to stay low.",
+      "problem": "Untested assumption and unquantified financial risk ('stay low').",
+      "fix": "Define explicit cost boundaries, e.g., 'Cost per draft must not exceed $0.015, with an account-level quota of 500 drafts/agent/month to prevent margin erosion.'"
+    },
+    {
+      "quote": "All Pro accounts on day one.",
+      "problem": "High-risk, unphased rollout strategy without beta testing, dogfooding, or rollback criteria.",
+      "fix": "Adopt a phased release: 'Internal dogfooding (Week 1) -> 5% Opt-in Pro Beta (Weeks 2-3) -> 25% (Week 4) -> 100% rollout, with automatic kill switch if error rate > 2%.'"
+    },
+    {
+      "quote": "Which model provider do we use? Owner: Priya, decision by 15 March.",
+      "problem": "Unresolved foundational architecture dependency blocking latency, security review, and cost modeling.",
+      "fix": "Document evaluation criteria (e.g., latency < 2s, zero-data-retention compliance, cost per 1k tokens) and establish a fallback default provider."
+    },
+    {
+      "quote": "",
+      "problem": "Missing non-functional requirements (NFRs) regarding latency and uptime.",
+      "fix": "Add Non-Functional Requirements section: 'Draft generation p95 response time must be under 2.5 seconds to avoid slowing down agent workflow; service availability must meet 99.9% uptime.'"
+    }
+  ],
+  "raw": "{\n  \"issues\": [\n    {\n      \"quote\": \"Agents spend most of each shift typing answers to questions that have been answered before.\",\n      \"problem\": \"Vague problem statement without baseline quantitative data or evidence.\",\n      \"fix\": \"Include concrete baseline data, e.g., 'Internal audit shows agents spend 65% of shift time typing responses, 40% of which match existing FAQ macros.'\"\n    },\n    {\n      \"quote\": \"Support agents and team leads at accounts on the Pro plan.\",\n      \"problem\": \"Undefined user persona requirements; does not specify how team lead needs and permissions differ from frontline agents.\",\n      \"fix\": \"Clarify specific user personas and roles, e.g., 'Agents use drafts to reply; Team Leads configure tone settings, access usage analytics, and manage approval thresholds.'\"\n    },\n    {\n      \"quote\": \"An LLM reads the ticket and its last 10 messages and drafts a reply.\",\n      \"problem\": \"Arbitrary context limit ('last 10 messages') that ignores token limits, internal notes vs. public replies, attachments, and ticket metadata.\",\n      \"fix\": \"Specify context inclusion rules, including token budget limits, inclusion/exclusion of internal private notes, metadata (e.g., ticket category, priority), and handling of attachments.\"\n    },\n    {\n      \"quote\": \"The agent edits the draft and sends it. Agents can override any draft.\",\n      \"problem\": \"Direct contradiction with the auto-send feature described two paragraphs later.\",\n      \"fix\": \"Clarify product mode: designate whether this is strictly human-in-the-loop copilot or if autonomous sending is an optional, advanced setting disabled by default.\"\n    },\n    {\n      \"quote\": \"The drafts should match the agent's tone seamlessly.\",\n      \"problem\": \"Subjective and untestable requirement ('seamlessly', 'agent's tone').\",\n      \"fix\": \"Replace with defined style guidelines, e.g., 'Drafts must align with brand voice guidelines (empathic, professional, concise) with agent-selectable tone presets (Formal, Casual, Technical).'\"\n    },\n    {\n      \"quote\": \"The model can draw on various knowledge sources.\",\n      \"problem\": \"Vague technical and architectural scope with no defined boundaries for data retrieval (RAG).\",\n      \"fix\": \"List explicit allowed knowledge sources (e.g., 'Public Help Center documentation, approved macro snippets, and sanitized historical tickets resolved in the past 12 months').\"\n    },\n    {\n      \"quote\": \"When the model is confident, the draft is sent to the customer automatically.\",\n      \"problem\": \"No definition of 'confident', no error handling/undo mechanism, and introduces massive hallucination risk into customer-facing communication.\",\n      \"fix\": \"Remove auto-send from V1 scope, or define an explicit threshold (e.g., 'model confidence score > 0.95 on intent classification for low-risk tier 1 inquiries') with an undo window.\"\n    },\n    {\n      \"quote\": \"Agents feel more productive.\",\n      \"problem\": \"Unquantified and unmeasurable success metric.\",\n      \"fix\": \"Replace with a measurable KPI, e.g., '>= 75% positive score on a 30-day post-launch Agent Productivity CSAT survey' and 'Draft acceptance rate >= 60% without full rewrite.'\"\n    },\n    {\n      \"quote\": \"\",\n      \"problem\": \"Missing core product usage and quality metrics (acceptance rate, edit distance, hallucination rate).\",\n      \"fix\": \"Add metrics: 'Draft acceptance rate >= 55%', 'Median edit distance (Levenshtein) <= 30%', and 'Negative customer feedback regarding incorrect AI info < 1%'.\"\n    },\n    {\n      \"quote\": \"The model may include another customer's details in a draft.\",\n      \"problem\": \"Critical security and PII/GDPR privacy risk identified with zero mitigation strategy.\",\n      \"fix\": \"Add explicit mitigation controls: 'Implement automated PII masking/redaction on ticket context before ingestion, and establish tenant-isolated RAG index partitions.'\"\n    },\n    {\n      \"quote\": \"Cost per draft. We expect costs to stay low.\",\n      \"problem\": \"Untested assumption and unquantified financial risk ('stay low').\",\n      \"fix\": \"Define explicit cost boundaries, e.g., 'Cost per draft must not exceed $0.015, with an account-level quota of 500 drafts/agent/month to prevent margin erosion.'\"\n    },\n    {\n      \"quote\": \"All Pro accounts on day one.\",\n      \"problem\": \"High-risk, unphased rollout strategy without beta testing, dogfooding, or rollback criteria.\",\n      \"fix\": \"Adopt a phased release: 'Internal dogfooding (Week 1) -> 5% Opt-in Pro Beta (Weeks 2-3) -> 25% (Week 4) -> 100% rollout, with automatic kill switch if error rate > 2%.'\"\n    },\n    {\n      \"quote\": \"Which model provider do we use? Owner: Priya, decision by 15 March.\",\n      \"problem\": \"Unresolved foundational architecture dependency blocking latency, security review, and cost modeling.\",\n      \"fix\": \"Document evaluation criteria (e.g., latency < 2s, zero-data-retention compliance, cost per 1k tokens) and establish a fallback default provider.\"\n    },\n    {\n      \"quote\": \"\",\n      \"problem\": \"Missing non-functional requirements (NFRs) regarding latency and uptime.\",\n      \"fix\": \"Add Non-Functional Requirements section: 'Draft generation p95 response time must be under 2.5 seconds to avoid slowing down agent workflow; service availability must meet 99.9% uptime.'\"\n    }\n  ]\n}"
+}

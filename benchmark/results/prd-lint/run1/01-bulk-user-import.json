@@ -1,0 +1,41 @@
+{
+  "score": 54,
+  "issues": [
+    {
+      "quote": "",
+      "section": "questions",
+      "problem": "Missing: Open questions. A PRD with no open questions usually has hidden ones.",
+      "fix": "Add a “Open questions” section."
+    },
+    {
+      "quote": "Make onboarding easier for admins.",
+      "problem": "Goal with no number",
+      "fix": "Add where it is today, where it should be, and by when."
+    },
+    {
+      "quote": "Customers want",
+      "problem": "Untested assumption",
+      "fix": "Add the evidence, or say how you’ll test it."
+    },
+    {
+      "quote": "fast",
+      "problem": "Vague",
+      "fix": "Give a time, such as “under 2 seconds for 95% of requests”."
+    },
+    {
+      "quote": "as needed",
+      "problem": "Vague",
+      "fix": "Say who decides, and when."
+    },
+    {
+      "quote": "clearly",
+      "problem": "Untested assumption",
+      "fix": "Add the evidence, or say how you’ll test it."
+    },
+    {
+      "quote": "TBD",
+      "problem": "Not decided",
+      "fix": "Name who will decide and by when, or move it to open questions."
+    }
+  ]
+}
