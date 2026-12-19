@@ -41,7 +41,7 @@ async function ask(text) {
       const raw = (data.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('');
       let issues = [];
       try { issues = JSON.parse(raw.replace(/^```(?:json)?\s*|\s*```$/g, '')).issues || []; } catch { console.log(`${f} run ${run}: reply was not JSON, saved raw.`); }
-      fs.writeFileSync(file, JSON.stringify({ model: data.modelVersion || model, issues, raw }, null, 2) + '\n');
+      fs.writeFileSync(file, JSON.stringify({ model: data.modelVersion || model, date: new Date().toISOString().slice(0, 10), issues, raw }, null, 2) + '\n');
       console.log(`${f} run ${run}: ${issues.length} issues (${data.modelVersion || model})`);
     }
   }
