@@ -42,6 +42,12 @@ function classify(issue, prd) {
   return {};
 }
 
+// Other scripts can reuse the matching without writing any files.
+const byId = Object.fromEntries(Object.values(key).flatMap((p) => p.defects.map((d) => [d.id, d])));
+const reviewKey = (run, id, issue) => `${run}/${id} | ${norm(issue.quote).slice(0, 40)} | ${norm(issue.problem).slice(0, 60)}`;
+module.exports = { classify, key, reviewKey };
+if (require.main !== module) return;
+
 const tools = fs.readdirSync(path.join(dir, 'results')).filter((t) => fs.statSync(path.join(dir, 'results', t)).isDirectory());
 const all = {};
 for (const tool of tools) {
@@ -50,7 +56,7 @@ for (const tool of tools) {
   const found = {}; // prd -> [Set per run]
   const extras = [];
   for (const run of runs) {
-    const s = { run, findings: 0, matched: 0, dupes: 0, traps: 0, valid: 0, noise: 0, unreviewed: 0, clarity: 0, substance: 0, withFix: 0, tailored: 0 };
+    const s = { run, findings: 0, matched: 0, dupes: 0, traps: 0, valid: 0, generic: 0, noise: 0, unreviewed: 0, clarity: 0, substance: 0, withFix: 0, tailored: 0 };
     for (const [id, prd] of Object.entries(key)) {
       const file = path.join(dir, 'results', tool, run, id + '.json');
       if (!fs.existsSync(file)) continue;
@@ -63,14 +69,20 @@ for (const tool of tools) {
         if (norm(issue.fix)) s.withFix++;
         const shared = [...words(issue.fix)].filter((w) => prdWords.has(w));
         if (shared.length >= 2) s.tailored++;
-        const c = classify(issue, prd);
-        if (c.defect) { if (got.has(c.defect.id)) s.dupes++; else { got.add(c.defect.id); s.matched++; s[c.defect.category]++; } }
-        else if (c.trap) s.traps++;
-        else {
-          const k = `${id} | ${norm(issue.quote || issue.problem).slice(0, 80)}`;
-          const v = review[tool]?.[k];
-          if (v === 'valid') s.valid++; else if (v === 'noise') s.noise++; else { s.unreviewed++; extras.push({ run, key: k, problem: issue.problem }); }
-        }
+        // A hand call in review.json wins over the automatic match: a defect id (or a list of them), or valid / generic / noise.
+        const k = reviewKey(run, id, issue);
+        const v = review[tool]?.[k];
+        const c = v === undefined ? classify(issue, prd) : {};
+        const ids = typeof v === 'string' && v in byId ? [v] : Array.isArray(v) ? v : c.defect ? [c.defect.id] : [];
+        if (ids.length) {
+          let fresh = false;
+          for (const did of ids) if (!got.has(did)) { got.add(did); s.matched++; s[byId[did].category]++; fresh = true; }
+          if (!fresh) s.dupes++;
+        } else if (c.trap) s.traps++;
+        else if (v === 'valid') s.valid++;
+        else if (v === 'generic') s.generic++;
+        else if (v === 'noise') s.noise++;
+        else { s.unreviewed++; extras.push({ run, key: k, problem: issue.problem }); }
       }
       (found[id] ||= []).push(got);
     }
@@ -100,6 +112,7 @@ for (const tool of tools) {
     trapHitsPerRun: mean((s) => s.traps),
     noisePerRun: mean((s) => s.noise),
     validExtrasPerRun: mean((s) => s.valid),
+    genericExtrasPerRun: mean((s) => s.generic),
     unreviewedPerRun: mean((s) => s.unreviewed),
     precision: mean((s) => (s.findings - s.traps - s.noise - s.unreviewed) / Math.max(1, s.findings - s.unreviewed)),
     consistencyJaccard: jac.length ? jac.reduce((a, b) => a + b, 0) / jac.length : null,
@@ -123,15 +136,26 @@ const rows = [
   ['Findings per run', (t) => num(t.findingsPerRun)],
   ['Traps flagged per run (false positives)', (t) => num(t.trapHitsPerRun)],
   ['Other findings judged noise per run', (t) => num(t.noisePerRun)],
-  ['Valid problems I hadn’t planted, per run', (t) => num(t.validExtrasPerRun)],
+  ['Real problems I hadn’t planted, per run', (t) => num(t.validExtrasPerRun)],
+  ['True but generic points (fit any PRD), per run', (t) => num(t.genericExtrasPerRun)],
   ['Precision', (t) => pct(t.precision)],
   ['Same problems across runs (Jaccard)', (t) => pct(t.consistencyJaccard)],
   ['Problems found in every run, of those found in any', (t) => pct(t.stableShare)],
   ['Findings with a fix', (t) => pct(t.withFix)],
   ['Fixes that use the PRD’s own words', (t) => pct(t.tailoredFix)],
 ];
-const names = Object.keys(all);
+const names = Object.keys(all).filter((n) => n !== 'combined');
 const md = ['| | ' + names.join(' | ') + ' |', '|---|' + names.map(() => '---|').join(''), ...rows.map(([l, f]) => `| ${l} | ${names.map((n) => f(all[n])).join(' | ')} |`)];
+// Both tools together: PRD Lint first as a checklist, then the model.
+if (all['prd-lint'] && all['generic-llm']) {
+  const runs = all['generic-llm'].perPrd[Object.keys(key)[0]].length;
+  let n = 0;
+  for (let r = 0; r < runs; r++) for (const id of Object.keys(key)) n += new Set([...(all['prd-lint'].perPrd[id][r] || []), ...(all['generic-llm'].perPrd[id][r] || [])]).size;
+  const total = Object.values(key).reduce((a, p) => a + p.defects.length, 0);
+  all.combined = n / runs / total;
+  fs.writeFileSync(path.join(dir, 'results', 'scores.json'), JSON.stringify(all, null, 2) + '\n');
+  md.push('', `Both together (PRD Lint, then the model): ${pct(all.combined)} of planted problems found per run.`);
+}
 const unrev = names.reduce((n, t) => n + all[t].unreviewed.length, 0);
 if (unrev) md.push('', `${unrev} findings still need a valid/noise call in review.json.`);
 fs.writeFileSync(path.join(dir, 'results', 'summary.md'), md.join('\n') + '\n');
