@@ -1,0 +1,67 @@
+{
+  "model": "gemini-3.8-flash",
+  "date": "2026-12-19",
+  "issues": [
+    {
+      "quote": "Customers on usage-based plans get surprise invoices, and billing disputes cost us refunds every month.",
+      "problem": "Unquantified baseline problem; does not specify the monthly financial loss or volume of refunds.",
+      "fix": "Quantify the current impact (e.g., 'costing an average of $X in refunds across Y disputed invoices per month')."
+    },
+    {
+      "quote": "Account owners and billing admins.",
+      "problem": "Incomplete user persona list. The proposal introduces a banner shown to 'all users in the account', but regular account members are omitted here.",
+      "fix": "Add standard account members/end-users to the user list, or clarify their distinct role in experiencing usage alerts."
+    },
+    {
+      "quote": "Email the billing admin at 80% and 100% of the plan's included usage.",
+      "problem": "Inconsistent recipient targeting. 'Users' mentions Account Owners and Billing Admins, but this bullet only targets the Billing Admin.",
+      "fix": "Clarify recipients: 'Email both Account Owners and Billing Admins at 80% and 100% of plan usage.'"
+    },
+    {
+      "quote": "Customers will set thresholds if we prompt them.",
+      "problem": "Untested behavioral assumption stated as fact with no supporting data, testing plan, or UI prompt definition.",
+      "fix": "Rephrase as a hypothesis to validate, and specify how and where prompts will appear alongside default fallback settings."
+    },
+    {
+      "quote": "Alerts are sent quickly after usage crosses a threshold.",
+      "problem": "Direct contradiction with the subsequent bullet ('Usage is calculated once a day in a nightly batch job') and uses vague wording ('quickly').",
+      "fix": "Resolve the contradiction by specifying SLA/timing: either move to near-real-time streaming checks or update this to 'Alerts are dispatched within 1 hour following the completion of the nightly batch calculation.'"
+    },
+    {
+      "quote": "Show a banner to all users in the account when usage is over 100%.",
+      "problem": "Lacks UX details and creates security/privacy risks by displaying billing state to non-admin end users without permission controls.",
+      "fix": "Define the exact banner copy, CTA, dismissal behavior, and restrict visibility to Admins/Owners unless explicitly enabled for all roles."
+    },
+    {
+      "quote": "The settings page should be intuitive.",
+      "problem": "Vague, untestable requirement without acceptance criteria.",
+      "fix": "Replace with concrete functional specifications and acceptance criteria (e.g., input validation for 1–100% thresholds, toggle states, and preview capability)."
+    },
+    {
+      "quote": "Alert email open rate.",
+      "problem": "Metric without a target number or timeframe; also serves as a vanity metric rather than an indicator of user action.",
+      "fix": "Set a quantified goal and action-oriented metric (e.g., 'Achieve an email open rate of at least 45% and a click-through rate to upgrade of 15% within 30 days of rollout')."
+    },
+    {
+      "quote": "",
+      "problem": "Missing key success metric: total dollar amount refunded due to overage disputes.",
+      "fix": "Add a metric: 'Reduce monthly overage dispute refund amounts by X% (from $A to $B) by Q3.'"
+    },
+    {
+      "quote": "Phased: 10% of accounts, then 50%, then all, over three weeks.",
+      "problem": "Rollout plan lacks gating criteria, monitoring metrics, and rollback procedures between phases.",
+      "fix": "Define criteria to advance between stages (e.g., email bounce rate <2%, no critical support tickets after 5 days at 10% before moving to 50%)."
+    },
+    {
+      "quote": "Should alerts also go to Slack? Owner: Ravi, decision by 1 April.",
+      "problem": "Undecided scope item without an explicit decision framework or impact assessment on the current release scope.",
+      "fix": "Explicitly mark Slack notifications as Out of Scope for v1 and track it as a Phase 2 consideration depending on Ravi's evaluation."
+    },
+    {
+      "quote": "",
+      "problem": "Missing Out of Scope section.",
+      "fix": "Add an 'Out of Scope' section detailing excluded capabilities (e.g., hard usage caps, automated plan upgrades, SMS alerts)."
+    }
+  ],
+  "raw": "{\n  \"issues\": [\n    {\n      \"quote\": \"Customers on usage-based plans get surprise invoices, and billing disputes cost us refunds every month.\",\n      \"problem\": \"Unquantified baseline problem; does not specify the monthly financial loss or volume of refunds.\",\n      \"fix\": \"Quantify the current impact (e.g., 'costing an average of $X in refunds across Y disputed invoices per month').\"\n    },\n    {\n      \"quote\": \"Account owners and billing admins.\",\n      \"problem\": \"Incomplete user persona list. The proposal introduces a banner shown to 'all users in the account', but regular account members are omitted here.\",\n      \"fix\": \"Add standard account members/end-users to the user list, or clarify their distinct role in experiencing usage alerts.\"\n    },\n    {\n      \"quote\": \"Email the billing admin at 80% and 100% of the plan's included usage.\",\n      \"problem\": \"Inconsistent recipient targeting. 'Users' mentions Account Owners and Billing Admins, but this bullet only targets the Billing Admin.\",\n      \"fix\": \"Clarify recipients: 'Email both Account Owners and Billing Admins at 80% and 100% of plan usage.'\"\n    },\n    {\n      \"quote\": \"Customers will set thresholds if we prompt them.\",\n      \"problem\": \"Untested behavioral assumption stated as fact with no supporting data, testing plan, or UI prompt definition.\",\n      \"fix\": \"Rephrase as a hypothesis to validate, and specify how and where prompts will appear alongside default fallback settings.\"\n    },\n    {\n      \"quote\": \"Alerts are sent quickly after usage crosses a threshold.\",\n      \"problem\": \"Direct contradiction with the subsequent bullet ('Usage is calculated once a day in a nightly batch job') and uses vague wording ('quickly').\",\n      \"fix\": \"Resolve the contradiction by specifying SLA/timing: either move to near-real-time streaming checks or update this to 'Alerts are dispatched within 1 hour following the completion of the nightly batch calculation.'\"\n    },\n    {\n      \"quote\": \"Show a banner to all users in the account when usage is over 100%.\",\n      \"problem\": \"Lacks UX details and creates security/privacy risks by displaying billing state to non-admin end users without permission controls.\",\n      \"fix\": \"Define the exact banner copy, CTA, dismissal behavior, and restrict visibility to Admins/Owners unless explicitly enabled for all roles.\"\n    },\n    {\n      \"quote\": \"The settings page should be intuitive.\",\n      \"problem\": \"Vague, untestable requirement without acceptance criteria.\",\n      \"fix\": \"Replace with concrete functional specifications and acceptance criteria (e.g., input validation for 1–100% thresholds, toggle states, and preview capability).\"\n    },\n    {\n      \"quote\": \"Alert email open rate.\",\n      \"problem\": \"Metric without a target number or timeframe; also serves as a vanity metric rather than an indicator of user action.\",\n      \"fix\": \"Set a quantified goal and action-oriented metric (e.g., 'Achieve an email open rate of at least 45% and a click-through rate to upgrade of 15% within 30 days of rollout').\"\n    },\n    {\n      \"quote\": \"\",\n      \"problem\": \"Missing key success metric: total dollar amount refunded due to overage disputes.\",\n      \"fix\": \"Add a metric: 'Reduce monthly overage dispute refund amounts by X% (from $A to $B) by Q3.'\"\n    },\n    {\n      \"quote\": \"Phased: 10% of accounts, then 50%, then all, over three weeks.\",\n      \"problem\": \"Rollout plan lacks gating criteria, monitoring metrics, and rollback procedures between phases.\",\n      \"fix\": \"Define criteria to advance between stages (e.g., email bounce rate <2%, no critical support tickets after 5 days at 10% before moving to 50%).\"\n    },\n    {\n      \"quote\": \"Should alerts also go to Slack? Owner: Ravi, decision by 1 April.\",\n      \"problem\": \"Undecided scope item without an explicit decision framework or impact assessment on the current release scope.\",\n      \"fix\": \"Explicitly mark Slack notifications as Out of Scope for v1 and track it as a Phase 2 consideration depending on Ravi's evaluation.\"\n    },\n    {\n      \"quote\": \"\",\n      \"problem\": \"Missing Out of Scope section.\",\n      \"fix\": \"Add an 'Out of Scope' section detailing excluded capabilities (e.g., hard usage caps, automated plan upgrades, SMS alerts).\"\n    }\n  ]\n}"
+}

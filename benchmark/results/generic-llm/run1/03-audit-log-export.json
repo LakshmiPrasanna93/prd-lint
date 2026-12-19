@@ -1,0 +1,67 @@
+{
+  "model": "gemini-3.8-flash",
+  "date": "2026-12-19",
+  "issues": [
+    {
+      "quote": "Admins can send events to their SIEM tool over a webhook.",
+      "problem": "Contradicts the non-goal 'Streaming events to SIEM tools' and introduces architectural ambiguity on whether push integrations are in scope.",
+      "fix": "Clarify the scope: either remove webhook delivery to SIEM from this PRD, or explicitly define webhook functionality as distinct from real-time streaming (e.g., batch webhook dispatch)."
+    },
+    {
+      "quote": "Admins can export audit events for any date range as CSV or JSON.",
+      "problem": "Contradicts 'Audit events are kept for 30 days', making 'any date range' impossible.",
+      "fix": "Update to: 'Admins can export audit events for any date range within the 30-day retention window.'"
+    },
+    {
+      "quote": "Exports are available in real-time.",
+      "problem": "Contradicts the requirement for background jobs and is ambiguous about whether it refers to event latency (ingestion to queryable) or export generation speed.",
+      "fix": "Specify event ingestion latency and export execution separately (e.g., 'Events are queryable within 5 seconds of occurrence. Small exports generate synchronously within 3 seconds.')."
+    },
+    {
+      "quote": "Large exports obviously need to run in the background, with an email when the file is ready.",
+      "problem": "Contains colloquial wording ('obviously') and fails to define what constitutes a 'large export'.",
+      "fix": "Define explicit thresholds: 'Exports exceeding 10,000 events or spanning more than 7 days run as asynchronous background jobs, notifying the user via email with a download link upon completion.'"
+    },
+    {
+      "quote": "Events cover logins, role changes, exports, etc.",
+      "problem": "Vague catch-all ('etc.') leaves the event taxonomy incomplete and unscopeable for engineering.",
+      "fix": "Provide a complete, enumerated list of audit event types for V1 (e.g., user login/logout, role change, member invite/remove, export requested, SSO configuration updated)."
+    },
+    {
+      "quote": "Each event records who did what, when, and from which IP address.",
+      "problem": "Incomplete schema definition missing critical audit fields (e.g., event status, target resource, user agent, UTC timestamp format).",
+      "fix": "Define an explicit schema specification: 'actor_id, actor_email, action, target_resource_type, target_resource_id, timestamp_utc (ISO 8601), status (success/failure), ip_address, and user_agent.'"
+    },
+    {
+      "quote": "Any admin can export the log.",
+      "problem": "Lacks precise RBAC definitions, which creates security risks if different admin tiers exist (e.g., Workspace Admin vs. Security/Super Admin).",
+      "fix": "Define specific roles: 'Only users with the Organization Owner or Security Admin role can request and download audit exports.'"
+    },
+    {
+      "quote": "The export job must be robust.",
+      "problem": "Untestable, subjective non-functional requirement.",
+      "fix": "Specify reliability and performance metrics: 'The export pipeline must have a 99.9% completion success rate, automatic retries for transient failures up to 3 times, and surface actionable error states on failure.'"
+    },
+    {
+      "quote": "Fewer security review escalations.",
+      "problem": "Unquantified success metric without a baseline, target number, or timeframe.",
+      "fix": "Update to a measurable target: 'Reduce enterprise security review escalations related to audit logging by 50% in H2 compared to H1 baseline.'"
+    },
+    {
+      "quote": "The file format for very large ranges will be decided later.",
+      "problem": "Undecided core technical requirement that directly impacts file generation, compression, and UI/UX.",
+      "fix": "Decide the specification before starting implementation (e.g., 'Exports exceeding 500 MB will be delivered as compressed .zip archives containing chunked CSV/JSON files up to 100 MB each')."
+    },
+    {
+      "quote": "Beta behind a feature flag for 10 Enterprise accounts, then general release.",
+      "problem": "Missing beta success criteria, duration, and guardrails required to determine readiness for general availability.",
+      "fix": "Define rollout criteria: 'Run a 4-week beta with 10 Enterprise accounts; promote to GA only after zero critical/high severity bugs and at least 3 successful exports completed per account.'"
+    },
+    {
+      "quote": "",
+      "problem": "Missing security and data governance requirements for export storage, delivery, and download link expiry.",
+      "fix": "Add a Security & Compliance section specifying: 'Export files must be encrypted at rest (AES-256), download links must use presigned URLs expiring after 24 hours, and downloading an export must itself be logged as an audit event.'"
+    }
+  ],
+  "raw": "{\n  \"issues\": [\n    {\n      \"quote\": \"Admins can send events to their SIEM tool over a webhook.\",\n      \"problem\": \"Contradicts the non-goal 'Streaming events to SIEM tools' and introduces architectural ambiguity on whether push integrations are in scope.\",\n      \"fix\": \"Clarify the scope: either remove webhook delivery to SIEM from this PRD, or explicitly define webhook functionality as distinct from real-time streaming (e.g., batch webhook dispatch).\"\n    },\n    {\n      \"quote\": \"Admins can export audit events for any date range as CSV or JSON.\",\n      \"problem\": \"Contradicts 'Audit events are kept for 30 days', making 'any date range' impossible.\",\n      \"fix\": \"Update to: 'Admins can export audit events for any date range within the 30-day retention window.'\"\n    },\n    {\n      \"quote\": \"Exports are available in real-time.\",\n      \"problem\": \"Contradicts the requirement for background jobs and is ambiguous about whether it refers to event latency (ingestion to queryable) or export generation speed.\",\n      \"fix\": \"Specify event ingestion latency and export execution separately (e.g., 'Events are queryable within 5 seconds of occurrence. Small exports generate synchronously within 3 seconds.').\"\n    },\n    {\n      \"quote\": \"Large exports obviously need to run in the background, with an email when the file is ready.\",\n      \"problem\": \"Contains colloquial wording ('obviously') and fails to define what constitutes a 'large export'.\",\n      \"fix\": \"Define explicit thresholds: 'Exports exceeding 10,000 events or spanning more than 7 days run as asynchronous background jobs, notifying the user via email with a download link upon completion.'\"\n    },\n    {\n      \"quote\": \"Events cover logins, role changes, exports, etc.\",\n      \"problem\": \"Vague catch-all ('etc.') leaves the event taxonomy incomplete and unscopeable for engineering.\",\n      \"fix\": \"Provide a complete, enumerated list of audit event types for V1 (e.g., user login/logout, role change, member invite/remove, export requested, SSO configuration updated).\"\n    },\n    {\n      \"quote\": \"Each event records who did what, when, and from which IP address.\",\n      \"problem\": \"Incomplete schema definition missing critical audit fields (e.g., event status, target resource, user agent, UTC timestamp format).\",\n      \"fix\": \"Define an explicit schema specification: 'actor_id, actor_email, action, target_resource_type, target_resource_id, timestamp_utc (ISO 8601), status (success/failure), ip_address, and user_agent.'\"\n    },\n    {\n      \"quote\": \"Any admin can export the log.\",\n      \"problem\": \"Lacks precise RBAC definitions, which creates security risks if different admin tiers exist (e.g., Workspace Admin vs. Security/Super Admin).\",\n      \"fix\": \"Define specific roles: 'Only users with the Organization Owner or Security Admin role can request and download audit exports.'\"\n    },\n    {\n      \"quote\": \"The export job must be robust.\",\n      \"problem\": \"Untestable, subjective non-functional requirement.\",\n      \"fix\": \"Specify reliability and performance metrics: 'The export pipeline must have a 99.9% completion success rate, automatic retries for transient failures up to 3 times, and surface actionable error states on failure.'\"\n    },\n    {\n      \"quote\": \"Fewer security review escalations.\",\n      \"problem\": \"Unquantified success metric without a baseline, target number, or timeframe.\",\n      \"fix\": \"Update to a measurable target: 'Reduce enterprise security review escalations related to audit logging by 50% in H2 compared to H1 baseline.'\"\n    },\n    {\n      \"quote\": \"The file format for very large ranges will be decided later.\",\n      \"problem\": \"Undecided core technical requirement that directly impacts file generation, compression, and UI/UX.\",\n      \"fix\": \"Decide the specification before starting implementation (e.g., 'Exports exceeding 500 MB will be delivered as compressed .zip archives containing chunked CSV/JSON files up to 100 MB each').\"\n    },\n    {\n      \"quote\": \"Beta behind a feature flag for 10 Enterprise accounts, then general release.\",\n      \"problem\": \"Missing beta success criteria, duration, and guardrails required to determine readiness for general availability.\",\n      \"fix\": \"Define rollout criteria: 'Run a 4-week beta with 10 Enterprise accounts; promote to GA only after zero critical/high severity bugs and at least 3 successful exports completed per account.'\"\n    },\n    {\n      \"quote\": \"\",\n      \"problem\": \"Missing security and data governance requirements for export storage, delivery, and download link expiry.\",\n      \"fix\": \"Add a Security & Compliance section specifying: 'Export files must be encrypted at rest (AES-256), download links must use presigned URLs expiring after 24 hours, and downloading an export must itself be logged as an audit event.'\"\n    }\n  ]\n}"
+}

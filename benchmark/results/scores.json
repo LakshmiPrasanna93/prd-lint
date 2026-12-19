@@ -1,4 +1,421 @@
 {
+  "generic-llm": {
+    "runs": 3,
+    "recall": 0.8484848484848485,
+    "recallClarity": 0.8809523809523809,
+    "recallSubstance": 0.7916666666666666,
+    "recallAnyRun": 0.9090909090909091,
+    "findingsPerRun": 53.666666666666664,
+    "trapHitsPerRun": 2,
+    "noisePerRun": 0,
+    "validExtrasPerRun": 0,
+    "unreviewedPerRun": 13.333333333333334,
+    "precision": 0.9513055895552834,
+    "consistencyJaccard": 0.8976190476190476,
+    "stableShare": 0.85,
+    "withFix": 1,
+    "tailoredFix": 0.8325771884390963,
+    "perRun": [
+      {
+        "run": "run1",
+        "findings": 53,
+        "matched": 37,
+        "dupes": 0,
+        "traps": 1,
+        "valid": 0,
+        "noise": 0,
+        "unreviewed": 15,
+        "clarity": 25,
+        "substance": 12,
+        "withFix": 53,
+        "tailored": 47
+      },
+      {
+        "run": "run2",
+        "findings": 51,
+        "matched": 36,
+        "dupes": 2,
+        "traps": 2,
+        "valid": 0,
+        "noise": 0,
+        "unreviewed": 11,
+        "clarity": 24,
+        "substance": 12,
+        "withFix": 51,
+        "tailored": 41
+      },
+      {
+        "run": "run3",
+        "findings": 57,
+        "matched": 39,
+        "dupes": 1,
+        "traps": 3,
+        "valid": 0,
+        "noise": 0,
+        "unreviewed": 14,
+        "clarity": 25,
+        "substance": 14,
+        "withFix": 57,
+        "tailored": 46
+      }
+    ],
+    "perPrd": {
+      "01-bulk-user-import": [
+        [
+          "01-assume",
+          "01-dupes",
+          "01-fast",
+          "01-goal",
+          "01-tbd",
+          "01-welcome"
+        ],
+        [
+          "01-dupes",
+          "01-fast",
+          "01-goal",
+          "01-tbd",
+          "01-welcome"
+        ],
+        [
+          "01-dupes",
+          "01-fast",
+          "01-goal",
+          "01-limit",
+          "01-tbd",
+          "01-welcome"
+        ]
+      ],
+      "02-ai-reply-drafts": [
+        [
+          "02-autosend",
+          "02-claim",
+          "02-expect",
+          "02-goal",
+          "02-privacy",
+          "02-rollout",
+          "02-seamless",
+          "02-various"
+        ],
+        [
+          "02-autosend",
+          "02-expect",
+          "02-goal",
+          "02-leak",
+          "02-privacy",
+          "02-rollout",
+          "02-seamless",
+          "02-various"
+        ],
+        [
+          "02-autosend",
+          "02-claim",
+          "02-expect",
+          "02-goal",
+          "02-leak",
+          "02-privacy",
+          "02-rollout",
+          "02-seamless",
+          "02-various"
+        ]
+      ],
+      "03-audit-log-export": [
+        [
+          "03-anyadmin",
+          "03-etc",
+          "03-goal",
+          "03-later",
+          "03-realtime",
+          "03-retention",
+          "03-robust",
+          "03-siem"
+        ],
+        [
+          "03-etc",
+          "03-goal",
+          "03-later",
+          "03-realtime",
+          "03-retention",
+          "03-robust",
+          "03-siem"
+        ],
+        [
+          "03-anyadmin",
+          "03-etc",
+          "03-goal",
+          "03-later",
+          "03-realtime",
+          "03-retention",
+          "03-robust",
+          "03-siem"
+        ]
+      ],
+      "04-usage-alerts": [
+        [
+          "04-assume",
+          "04-banner",
+          "04-goal",
+          "04-intuitive",
+          "04-nongoals",
+          "04-problem",
+          "04-quickly"
+        ],
+        [
+          "04-assume",
+          "04-banner",
+          "04-goal",
+          "04-intuitive",
+          "04-nongoals",
+          "04-problem",
+          "04-quickly"
+        ],
+        [
+          "04-assume",
+          "04-banner",
+          "04-goal",
+          "04-intuitive",
+          "04-nongoals",
+          "04-problem",
+          "04-quickly"
+        ]
+      ],
+      "05-custom-roles": [
+        [
+          "05-escalate",
+          "05-friendly",
+          "05-goal",
+          "05-lockout",
+          "05-login",
+          "05-nolog",
+          "05-somehow",
+          "05-tbd"
+        ],
+        [
+          "05-believe",
+          "05-escalate",
+          "05-friendly",
+          "05-goal",
+          "05-lockout",
+          "05-login",
+          "05-nolog",
+          "05-somehow",
+          "05-tbd"
+        ],
+        [
+          "05-believe",
+          "05-escalate",
+          "05-friendly",
+          "05-goal",
+          "05-lockout",
+          "05-login",
+          "05-nolog",
+          "05-somehow",
+          "05-tbd"
+        ]
+      ]
+    },
+    "unreviewed": [
+      {
+        "run": "run1",
+        "key": "01-bulk-user-import | 3. show a preview of the first 20 rows before anything is saved.",
+        "problem": "Only previewing the first 20 rows does not clarify how errors in rows 21–5,000 are handled prior to persistence (risk of partial failures)."
+      },
+      {
+        "run": "run1",
+        "key": "01-bulk-user-import | missing seat limit and license capacity validation requirement.",
+        "problem": "Missing seat limit and license capacity validation requirement."
+      },
+      {
+        "run": "run1",
+        "key": "01-bulk-user-import | beta for 20 accounts in march, then all accounts in april.",
+        "problem": "Missing beta exit criteria and rollout gate thresholds."
+      },
+      {
+        "run": "run1",
+        "key": "01-bulk-user-import | missing audit logging and permission access requirements.",
+        "problem": "Missing audit logging and permission access requirements."
+      },
+      {
+        "run": "run1",
+        "key": "02-ai-reply-drafts | support agents and team leads at accounts on the pro plan.",
+        "problem": "Team leads are listed as target users, but their specific workflow, permissions, or supervisory features are entirely absent from the solution and requirements."
+      },
+      {
+        "run": "run1",
+        "key": "02-ai-reply-drafts | missing non-functional requirements and service level agreements (slas), particu",
+        "problem": "Missing non-functional requirements and Service Level Agreements (SLAs), particularly for generation latency."
+      },
+      {
+        "run": "run1",
+        "key": "02-ai-reply-drafts | missing data privacy, security, and compliance requirements regarding pii and th",
+        "problem": "Missing data privacy, security, and compliance requirements regarding PII and third-party LLM data usage."
+      },
+      {
+        "run": "run1",
+        "key": "02-ai-reply-drafts | missing ui/ux specifications for how the draft is presented to the agent, how ed",
+        "problem": "Missing UI/UX specifications for how the draft is presented to the agent, how edits/overrides are captured, and how failures or timeouts are communicated."
+      },
+      {
+        "run": "run1",
+        "key": "03-audit-log-export | each event records who did what, when, and from which ip address.",
+        "problem": "Incomplete schema definition missing critical audit fields (e.g., event status, target resource, user agent, UTC timestamp format)."
+      },
+      {
+        "run": "run1",
+        "key": "03-audit-log-export | beta behind a feature flag for 10 enterprise accounts, then general release.",
+        "problem": "Missing beta success criteria, duration, and guardrails required to determine readiness for general availability."
+      },
+      {
+        "run": "run1",
+        "key": "03-audit-log-export | missing security and data governance requirements for export storage, delivery, ",
+        "problem": "Missing security and data governance requirements for export storage, delivery, and download link expiry."
+      },
+      {
+        "run": "run1",
+        "key": "04-usage-alerts | email the billing admin at 80% and 100% of the plan's included usage.",
+        "problem": "Ambiguity for multi-metric plans. It is unclear how alerts behave if an account tracks multiple usage dimensions (e.g., API calls, seats, storage)."
+      },
+      {
+        "run": "run1",
+        "key": "04-usage-alerts | phased: 10% of accounts, then 50%, then all, over three weeks.",
+        "problem": "Rollout plan lacks evaluation gates and rollback criteria between phases."
+      },
+      {
+        "run": "run1",
+        "key": "04-usage-alerts | missing edge case handling for threshold updates mid-cycle.",
+        "problem": "Missing edge case handling for threshold updates mid-cycle."
+      },
+      {
+        "run": "run1",
+        "key": "05-custom-roles | missing capacity and scalability constraints on how many custom roles an account",
+        "problem": "Missing capacity and scalability constraints on how many custom roles an account can create."
+      },
+      {
+        "run": "run2",
+        "key": "01-bulk-user-import | beta for 20 accounts in march, then all accounts in april.",
+        "problem": "Missing exit criteria and qualification criteria for moving from beta to general rollout."
+      },
+      {
+        "run": "run2",
+        "key": "01-bulk-user-import | missing specification for seat capacity and billing limits when the csv row coun",
+        "problem": "Missing specification for seat capacity and billing limits when the CSV row count exceeds remaining purchased seats."
+      },
+      {
+        "run": "run2",
+        "key": "01-bulk-user-import | missing error handling and validation section (e.g., malformed emails, unsupport",
+        "problem": "Missing error handling and validation section (e.g., malformed emails, unsupported file formats, character encoding, file size limit)."
+      },
+      {
+        "run": "run2",
+        "key": "02-ai-reply-drafts | missing ui/ux specifications and agent workflow interactions (how drafts are acc",
+        "problem": "Missing UI/UX specifications and agent workflow interactions (how drafts are accepted, edited, discarded, or triggered)."
+      },
+      {
+        "run": "run2",
+        "key": "02-ai-reply-drafts | missing leading indicator metrics; csat and median handle time are lagging indic",
+        "problem": "Missing leading indicator metrics; CSAT and median handle time are lagging indicators and influenced by many external factors."
+      },
+      {
+        "run": "run2",
+        "key": "03-audit-log-export | beta behind a feature flag for 10 enterprise accounts, then general release.",
+        "problem": "Missing beta exit criteria and rollout guardrails."
+      },
+      {
+        "run": "run2",
+        "key": "03-audit-log-export | missing access control and self-auditing requirements: does not define specific ",
+        "problem": "Missing access control and self-auditing requirements: does not define specific admin role permissions, rate limits, or auditing of the export action itself."
+      },
+      {
+        "run": "run2",
+        "key": "03-audit-log-export | missing ui/ux and delivery flow specification (in-app download vs. email-only, e",
+        "problem": "Missing UI/UX and delivery flow specification (in-app download vs. email-only, export status tracking, progress indicators)."
+      },
+      {
+        "run": "run2",
+        "key": "04-usage-alerts | email the billing admin at 80% and 100% of the plan's included usage.",
+        "problem": "Ambiguity in multi-metric plans and discrepancy with defined user personas (Account owners are listed under Users but omitted here)."
+      },
+      {
+        "run": "run2",
+        "key": "04-usage-alerts | phased: 10% of accounts, then 50%, then all, over three weeks.",
+        "problem": "Missing rollout gating and rollback criteria."
+      },
+      {
+        "run": "run2",
+        "key": "05-custom-roles | missing functional constraint regarding maximum limits for custom roles per tena",
+        "problem": "Missing functional constraint regarding maximum limits for custom roles per tenant."
+      },
+      {
+        "run": "run3",
+        "key": "01-bulk-user-import | beta for 20 accounts in march, then all accounts in april.",
+        "problem": "Missing release exit/readiness criteria to determine whether the beta is successful enough to proceed to general availability."
+      },
+      {
+        "run": "run3",
+        "key": "01-bulk-user-import | missing license and seat limit handling. the prd does not define behavior when a",
+        "problem": "Missing license and seat limit handling. The PRD does not define behavior when an import exceeds the workspace's available seat capacity."
+      },
+      {
+        "run": "run3",
+        "key": "01-bulk-user-import | missing error handling and validation specifications (e.g., invalid email format",
+        "problem": "Missing error handling and validation specifications (e.g., invalid email formats, unrecognized roles, missing required fields) and whether imports fail atomically or partially."
+      },
+      {
+        "run": "run3",
+        "key": "01-bulk-user-import | missing security, audit, and permissions requirements for bulk user management.",
+        "problem": "Missing security, audit, and permissions requirements for bulk user management."
+      },
+      {
+        "run": "run3",
+        "key": "02-ai-reply-drafts | support agents and team leads at accounts on the pro plan.",
+        "problem": "Undefined user persona requirements; does not specify how team lead needs and permissions differ from frontline agents."
+      },
+      {
+        "run": "run3",
+        "key": "02-ai-reply-drafts | the agent edits the draft and sends it. agents can override any draft.",
+        "problem": "Direct contradiction with the auto-send feature described two paragraphs later."
+      },
+      {
+        "run": "run3",
+        "key": "02-ai-reply-drafts | missing core product usage and quality metrics (acceptance rate, edit distance, ",
+        "problem": "Missing core product usage and quality metrics (acceptance rate, edit distance, hallucination rate)."
+      },
+      {
+        "run": "run3",
+        "key": "02-ai-reply-drafts | missing non-functional requirements (nfrs) regarding latency and uptime.",
+        "problem": "Missing non-functional requirements (NFRs) regarding latency and uptime."
+      },
+      {
+        "run": "run3",
+        "key": "03-audit-log-export | beta behind a feature flag for 10 enterprise accounts, then general release.",
+        "problem": "Missing beta duration and quantitative exit criteria for promoting the feature from beta to General Availability (GA)."
+      },
+      {
+        "run": "run3",
+        "key": "04-usage-alerts | email the billing admin at 80% and 100% of the plan's included usage.",
+        "problem": "Inconsistent recipient targeting. 'Users' mentions Account Owners and Billing Admins, but this bullet only targets the Billing Admin."
+      },
+      {
+        "run": "run3",
+        "key": "04-usage-alerts | missing key success metric: total dollar amount refunded due to overage disputes",
+        "problem": "Missing key success metric: total dollar amount refunded due to overage disputes."
+      },
+      {
+        "run": "run3",
+        "key": "04-usage-alerts | phased: 10% of accounts, then 50%, then all, over three weeks.",
+        "problem": "Rollout plan lacks gating criteria, monitoring metrics, and rollback procedures between phases."
+      },
+      {
+        "run": "run3",
+        "key": "05-custom-roles | missing permission dependency model: individual permissions among the 60 options",
+        "problem": "Missing permission dependency model: individual permissions among the 60 options may rely on prerequisite permissions (e.g., 'Edit' requiring 'View')."
+      },
+      {
+        "run": "run3",
+        "key": "05-custom-roles | missing guardrails and capacity limits on the number of custom roles an organiza",
+        "problem": "Missing guardrails and capacity limits on the number of custom roles an organization can create."
+      }
+    ]
+  },
   "prd-lint": {
     "runs": 3,
     "recall": 0.5909090909090909,

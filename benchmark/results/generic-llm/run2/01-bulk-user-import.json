@@ -1,0 +1,47 @@
+{
+  "model": "gemini-3.8-flash",
+  "date": "2026-12-19",
+  "issues": [
+    {
+      "quote": "Make onboarding easier for admins.",
+      "problem": "Vague, unquantified goal with no way to measure success.",
+      "fix": "Replace with a measurable metric, such as: 'Achieve a Customer Effort Score (CES) of >= 4.5/5 on bulk import and reduce onboarding-related support tickets by 50% in Q3.'"
+    },
+    {
+      "quote": "Import should be fast.",
+      "problem": "Subjective and non-functional requirement without SLA or threshold.",
+      "fix": "Define explicit latency targets, e.g., 'Process and validate a 5,000-row CSV in under 60 seconds with an asynchronous background worker and progress indicator.'"
+    },
+    {
+      "quote": "Duplicate emails are handled as needed.",
+      "problem": "Undecided specification; engineers and designers do not know whether to skip duplicates, overwrite existing users, or fail the entire batch.",
+      "fix": "Specify the resolution logic, e.g., 'If an email already exists in the workspace or appears multiple times in the file, skip the duplicate row, log it in an error report, and continue importing valid rows.'"
+    },
+    {
+      "quote": "Each imported user gets a welcome email straight away.",
+      "problem": "Direct contradiction with the Non-goals section, which explicitly lists 'Sending welcome emails.'",
+      "fix": "Reconcile the contradiction: either remove 'Sending welcome emails' from Non-goals and detail the email template/trigger, or remove Requirement 7 and specify that invites must be sent separately or suppressed."
+    },
+    {
+      "quote": "Mitigation: TBD.",
+      "problem": "Unresolved risk mitigation for a critical security and compliance issue (accidental mass invitations).",
+      "fix": "Define a concrete mitigation, such as: 'Require a two-step confirmation modal displaying the count of unique domains and users to be created, and implement a 5-minute undo/cancellation window before invitations are dispatched.'"
+    },
+    {
+      "quote": "Beta for 20 accounts in March, then all accounts in April.",
+      "problem": "Missing exit criteria and qualification criteria for moving from beta to general rollout.",
+      "fix": "Define criteria: 'Select 20 accounts across the 50-20,000 seat tier; require >= 95% successful import rate without Sev-1/Sev-2 bugs and a CSAT of >= 80% across 50 total imports before opening rollout to 100% of accounts.'"
+    },
+    {
+      "quote": "",
+      "problem": "Missing specification for seat capacity and billing limits when the CSV row count exceeds remaining purchased seats.",
+      "fix": "Add a seat limit rule: 'Check available licenses prior to import; if rows exceed remaining seats, prevent upload and display a prompt to purchase additional seats or trim the CSV.'"
+    },
+    {
+      "quote": "",
+      "problem": "Missing error handling and validation section (e.g., malformed emails, unsupported file formats, character encoding, file size limit).",
+      "fix": "Add an Error Handling section: 'Reject non-.csv extensions, enforce UTF-8 encoding, set a maximum file size limit (e.g., 10MB), and provide a downloadable error report CSV containing row numbers and exact validation failure reasons.'"
+    }
+  ],
+  "raw": "{\n  \"issues\": [\n    {\n      \"quote\": \"Make onboarding easier for admins.\",\n      \"problem\": \"Vague, unquantified goal with no way to measure success.\",\n      \"fix\": \"Replace with a measurable metric, such as: 'Achieve a Customer Effort Score (CES) of >= 4.5/5 on bulk import and reduce onboarding-related support tickets by 50% in Q3.'\"\n    },\n    {\n      \"quote\": \"Import should be fast.\",\n      \"problem\": \"Subjective and non-functional requirement without SLA or threshold.\",\n      \"fix\": \"Define explicit latency targets, e.g., 'Process and validate a 5,000-row CSV in under 60 seconds with an asynchronous background worker and progress indicator.'\"\n    },\n    {\n      \"quote\": \"Duplicate emails are handled as needed.\",\n      \"problem\": \"Undecided specification; engineers and designers do not know whether to skip duplicates, overwrite existing users, or fail the entire batch.\",\n      \"fix\": \"Specify the resolution logic, e.g., 'If an email already exists in the workspace or appears multiple times in the file, skip the duplicate row, log it in an error report, and continue importing valid rows.'\"\n    },\n    {\n      \"quote\": \"Each imported user gets a welcome email straight away.\",\n      \"problem\": \"Direct contradiction with the Non-goals section, which explicitly lists 'Sending welcome emails.'\",\n      \"fix\": \"Reconcile the contradiction: either remove 'Sending welcome emails' from Non-goals and detail the email template/trigger, or remove Requirement 7 and specify that invites must be sent separately or suppressed.\"\n    },\n    {\n      \"quote\": \"Mitigation: TBD.\",\n      \"problem\": \"Unresolved risk mitigation for a critical security and compliance issue (accidental mass invitations).\",\n      \"fix\": \"Define a concrete mitigation, such as: 'Require a two-step confirmation modal displaying the count of unique domains and users to be created, and implement a 5-minute undo/cancellation window before invitations are dispatched.'\"\n    },\n    {\n      \"quote\": \"Beta for 20 accounts in March, then all accounts in April.\",\n      \"problem\": \"Missing exit criteria and qualification criteria for moving from beta to general rollout.\",\n      \"fix\": \"Define criteria: 'Select 20 accounts across the 50-20,000 seat tier; require >= 95% successful import rate without Sev-1/Sev-2 bugs and a CSAT of >= 80% across 50 total imports before opening rollout to 100% of accounts.'\"\n    },\n    {\n      \"quote\": \"\",\n      \"problem\": \"Missing specification for seat capacity and billing limits when the CSV row count exceeds remaining purchased seats.\",\n      \"fix\": \"Add a seat limit rule: 'Check available licenses prior to import; if rows exceed remaining seats, prevent upload and display a prompt to purchase additional seats or trim the CSV.'\"\n    },\n    {\n      \"quote\": \"\",\n      \"problem\": \"Missing error handling and validation section (e.g., malformed emails, unsupported file formats, character encoding, file size limit).\",\n      \"fix\": \"Add an Error Handling section: 'Reject non-.csv extensions, enforce UTF-8 encoding, set a maximum file size limit (e.g., 10MB), and provide a downloadable error report CSV containing row numbers and exact validation failure reasons.'\"\n    }\n  ]\n}"
+}

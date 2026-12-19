@@ -1,0 +1,67 @@
+{
+  "model": "gemini-3.8-flash",
+  "date": "2026-12-19",
+  "issues": [
+    {
+      "quote": "Events cover logins, role changes, exports, etc.",
+      "problem": "Vague scope definition; using \"etc.\" leaves the exact schema and audited event types undefined for engineering and testing.",
+      "fix": "Provide an exhaustive, versioned list of audit event types and define the exact metadata schema required for each."
+    },
+    {
+      "quote": "Admins can send events to their SIEM tool over a webhook.",
+      "problem": "Direct contradiction with the Non-goals section, which explicitly states \"Streaming events to SIEM tools\" is out of scope.",
+      "fix": "Reconcile the requirement and non-goal: either remove the webhook requirement to keep the scope focused on file export, or update the Non-goals section and specify the webhook payload format, delivery guarantees, and retry behavior."
+    },
+    {
+      "quote": "Exports are available in real-time.",
+      "problem": "Contradicts the asynchronous background job requirement and sets an ambiguous performance expectation regarding data ingestion latency vs. file generation speed.",
+      "fix": "Clarify data freshness and generation latency separately (e.g., \"Events appear in the audit index within 60 seconds of occurrence; exports under 10,000 rows generate immediately, while larger queries run asynchronously\")."
+    },
+    {
+      "quote": "Large exports obviously need to run in the background, with an email when the file is ready.",
+      "problem": "Unprofessional and vague wording; \"large\" is not defined with specific row or file size thresholds, and file delivery security is not specified.",
+      "fix": "Specify the async threshold and delivery security: \"Exports exceeding 25,000 rows or taking longer than 10 seconds process in the background. The user receives an email containing a secure, signed download link that expires after 24 hours.\""
+    },
+    {
+      "quote": "The export job must be robust.",
+      "problem": "Untestable, subjective non-functional requirement.",
+      "fix": "Define explicit reliability and failure-handling metrics (e.g., \"99.9% job completion rate, automated retry up to 3 times on transient failures, and user-facing error notifications with actionable recovery steps on permanent failure\")."
+    },
+    {
+      "quote": "Admins can export audit events for any date range as CSV or JSON.",
+      "problem": "Direct contradiction with the 30-day retention policy; users cannot select \"any\" historical date range if data older than 30 days is purged.",
+      "fix": "Update the requirement to: \"Admins can export audit events for any custom date range within the 30-day retention window.\""
+    },
+    {
+      "quote": "Audit events are kept for 30 days.",
+      "problem": "Untested assumption on compliance requirements; standard enterprise frameworks (e.g., SOC 2, HIPAA, ISO 27001) frequently mandate 90 to 365 days of audit retention.",
+      "fix": "Validate enterprise customer compliance standards and adjust retention accordingly (e.g., 90-day default with options to extend), or document why 30 days was chosen despite enterprise buyer expectations."
+    },
+    {
+      "quote": "Fewer security review escalations.",
+      "problem": "Unquantified success metric without a baseline, target threshold, or evaluation timeline.",
+      "fix": "Quantify the metric (e.g., \"Reduce audit-export-related security review escalations by 80% quarter-over-quarter in H2\")."
+    },
+    {
+      "quote": "The file format for very large ranges will be decided later.",
+      "problem": "Undecided core technical requirement deferred without an owner, criteria, or deadline, risking delivery delays or performance regressions.",
+      "fix": "Resolve the format during technical design before implementation begins (e.g., \"Standardize on compressed CSV (.csv.gz) or NDJSON for files exceeding 100 MB\")."
+    },
+    {
+      "quote": "Beta behind a feature flag for 10 Enterprise accounts, then general release.",
+      "problem": "Missing beta exit criteria and rollout guardrails.",
+      "fix": "Define explicit GA readiness criteria (e.g., \"Beta runs for 3 weeks; GA requires zero high-severity bugs, a 99% export success rate across at least 50 exports, and CSAT >= 4/5 from participating beta admins\")."
+    },
+    {
+      "quote": "",
+      "problem": "Missing access control and self-auditing requirements: does not define specific admin role permissions, rate limits, or auditing of the export action itself.",
+      "fix": "Add a Security & Access section specifying RBAC requirements (e.g., only 'Super Admins' or users with 'audit:export' permission), export rate limiting (e.g., max 5 concurrent exports per tenant), and a requirement that requesting an audit export generates an immutable audit event."
+    },
+    {
+      "quote": "",
+      "problem": "Missing UI/UX and delivery flow specification (in-app download vs. email-only, export status tracking, progress indicators).",
+      "fix": "Add a UX section detailing where exports are configured, how progress is communicated (e.g., a dedicated 'Export History' tab showing queued, in-progress, completed, and failed jobs), and how files are retrieved."
+    }
+  ],
+  "raw": "{\"issues\":[{\"quote\":\"Events cover logins, role changes, exports, etc.\",\"problem\":\"Vague scope definition; using \\\"etc.\\\" leaves the exact schema and audited event types undefined for engineering and testing.\",\"fix\":\"Provide an exhaustive, versioned list of audit event types and define the exact metadata schema required for each.\"},{\"quote\":\"Admins can send events to their SIEM tool over a webhook.\",\"problem\":\"Direct contradiction with the Non-goals section, which explicitly states \\\"Streaming events to SIEM tools\\\" is out of scope.\",\"fix\":\"Reconcile the requirement and non-goal: either remove the webhook requirement to keep the scope focused on file export, or update the Non-goals section and specify the webhook payload format, delivery guarantees, and retry behavior.\"},{\"quote\":\"Exports are available in real-time.\",\"problem\":\"Contradicts the asynchronous background job requirement and sets an ambiguous performance expectation regarding data ingestion latency vs. file generation speed.\",\"fix\":\"Clarify data freshness and generation latency separately (e.g., \\\"Events appear in the audit index within 60 seconds of occurrence; exports under 10,000 rows generate immediately, while larger queries run asynchronously\\\").\"},{\"quote\":\"Large exports obviously need to run in the background, with an email when the file is ready.\",\"problem\":\"Unprofessional and vague wording; \\\"large\\\" is not defined with specific row or file size thresholds, and file delivery security is not specified.\",\"fix\":\"Specify the async threshold and delivery security: \\\"Exports exceeding 25,000 rows or taking longer than 10 seconds process in the background. The user receives an email containing a secure, signed download link that expires after 24 hours.\\\"\"},{\"quote\":\"The export job must be robust.\",\"problem\":\"Untestable, subjective non-functional requirement.\",\"fix\":\"Define explicit reliability and failure-handling metrics (e.g., \\\"99.9% job completion rate, automated retry up to 3 times on transient failures, and user-facing error notifications with actionable recovery steps on permanent failure\\\").\"},{\"quote\":\"Admins can export audit events for any date range as CSV or JSON.\",\"problem\":\"Direct contradiction with the 30-day retention policy; users cannot select \\\"any\\\" historical date range if data older than 30 days is purged.\",\"fix\":\"Update the requirement to: \\\"Admins can export audit events for any custom date range within the 30-day retention window.\\\"\"},{\"quote\":\"Audit events are kept for 30 days.\",\"problem\":\"Untested assumption on compliance requirements; standard enterprise frameworks (e.g., SOC 2, HIPAA, ISO 27001) frequently mandate 90 to 365 days of audit retention.\",\"fix\":\"Validate enterprise customer compliance standards and adjust retention accordingly (e.g., 90-day default with options to extend), or document why 30 days was chosen despite enterprise buyer expectations.\"},{\"quote\":\"Fewer security review escalations.\",\"problem\":\"Unquantified success metric without a baseline, target threshold, or evaluation timeline.\",\"fix\":\"Quantify the metric (e.g., \\\"Reduce audit-export-related security review escalations by 80% quarter-over-quarter in H2\\\").\"},{\"quote\":\"The file format for very large ranges will be decided later.\",\"problem\":\"Undecided core technical requirement deferred without an owner, criteria, or deadline, risking delivery delays or performance regressions.\",\"fix\":\"Resolve the format during technical design before implementation begins (e.g., \\\"Standardize on compressed CSV (.csv.gz) or NDJSON for files exceeding 100 MB\\\").\"},{\"quote\":\"Beta behind a feature flag for 10 Enterprise accounts, then general release.\",\"problem\":\"Missing beta exit criteria and rollout guardrails.\",\"fix\":\"Define explicit GA readiness criteria (e.g., \\\"Beta runs for 3 weeks; GA requires zero high-severity bugs, a 99% export success rate across at least 50 exports, and CSAT >= 4/5 from participating beta admins\\\").\"},{\"quote\":\"\",\"problem\":\"Missing access control and self-auditing requirements: does not define specific admin role permissions, rate limits, or auditing of the export action itself.\",\"fix\":\"Add a Security & Access section specifying RBAC requirements (e.g., only 'Super Admins' or users with 'audit:export' permission), export rate limiting (e.g., max 5 concurrent exports per tenant), and a requirement that requesting an audit export generates an immutable audit event.\"},{\"quote\":\"\",\"problem\":\"Missing UI/UX and delivery flow specification (in-app download vs. email-only, export status tracking, progress indicators).\",\"fix\":\"Add a UX section detailing where exports are configured, how progress is communicated (e.g., a dedicated 'Export History' tab showing queued, in-progress, completed, and failed jobs), and how files are retrieved.\"}]}"
+}

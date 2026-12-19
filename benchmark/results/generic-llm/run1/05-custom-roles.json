@@ -1,0 +1,52 @@
+{
+  "model": "gemini-3.8-flash",
+  "date": "2026-12-19",
+  "issues": [
+    {
+      "quote": "Reduce over-permissioned users.",
+      "problem": "Unquantified success metric without a baseline, target percentage, or defined measurement mechanism.",
+      "fix": "Change to a measurable target, such as: 'Reduce the percentage of non-IT users assigned the default Admin role by 25% within 90 days of release.'"
+    },
+    {
+      "quote": "Deleting a role that is still assigned to users is handled somehow.",
+      "problem": "Undecided requirement and vague wording that leaves critical lifecycle behavior undefined.",
+      "fix": "Specify deletion logic: 'Prevent deletion of a role if assigned users > 0, requiring the admin to reassign those users to an existing role (or default Member role) before proceeding.'"
+    },
+    {
+      "quote": "The permission list must be user-friendly.",
+      "problem": "Vague, subjective, and non-testable design requirement.",
+      "fix": "Define explicit UX criteria: 'Group the 60 permissions into categorized accordions (e.g., Billing, User Management, Analytics) with search filtering and inline tooltip descriptions for each permission.'"
+    },
+    {
+      "quote": "Admins can create a role with more permissions than their own.",
+      "problem": "Critical security vulnerability enabling vertical privilege escalation.",
+      "fix": "Disallow privilege escalation: 'Admins may only assign permissions to a custom role that their own role explicitly possesses, unless an Owner grants explicit authorization.'"
+    },
+    {
+      "quote": "Role changes are not logged in v1.",
+      "problem": "Severe compliance and security risk for enterprise IT accounts requiring SOC 2 / ISO 27001 auditability.",
+      "fix": "Include audit logging in v1 scope to record the actor, timestamp, affected role, and exact permission diffs for all role creation, edit, assignment, and deletion events."
+    },
+    {
+      "quote": "Changes apply at each user's next login.",
+      "problem": "Security latency risk; if user sessions remain active long-term, revoked permissions will not take effect immediately.",
+      "fix": "Implement immediate session invalidation or real-time token re-evaluation for any user whose role permissions are altered or revoked."
+    },
+    {
+      "quote": "Pricing for custom roles is TBD.",
+      "problem": "Contradicts the Rollout section ('Enterprise plan only') and leaves commercial packaging unresolved prior to delivery.",
+      "fix": "Resolve monetization upfront: 'Custom roles are included as an entitlement in the base Enterprise tier with no additional add-on fee.'"
+    },
+    {
+      "quote": "Admins lock themselves out by removing their own admin permission.",
+      "problem": "Risk is identified without any proposed product mitigation or system safeguard.",
+      "fix": "Add a system constraint preventing users from modifying their own assigned role, and require at least one active Admin/Owner account to exist at all times."
+    },
+    {
+      "quote": "",
+      "problem": "Missing capacity and scalability constraints on how many custom roles an account can create.",
+      "fix": "Add a functional requirement defining limits: 'Allow accounts to create up to a maximum of 30 custom roles.'"
+    }
+  ],
+  "raw": "{\"issues\":[{\"quote\":\"Reduce over-permissioned users.\",\"problem\":\"Unquantified success metric without a baseline, target percentage, or defined measurement mechanism.\",\"fix\":\"Change to a measurable target, such as: 'Reduce the percentage of non-IT users assigned the default Admin role by 25% within 90 days of release.'\"},{\"quote\":\"Deleting a role that is still assigned to users is handled somehow.\",\"problem\":\"Undecided requirement and vague wording that leaves critical lifecycle behavior undefined.\",\"fix\":\"Specify deletion logic: 'Prevent deletion of a role if assigned users > 0, requiring the admin to reassign those users to an existing role (or default Member role) before proceeding.'\"},{\"quote\":\"The permission list must be user-friendly.\",\"problem\":\"Vague, subjective, and non-testable design requirement.\",\"fix\":\"Define explicit UX criteria: 'Group the 60 permissions into categorized accordions (e.g., Billing, User Management, Analytics) with search filtering and inline tooltip descriptions for each permission.'\"},{\"quote\":\"Admins can create a role with more permissions than their own.\",\"problem\":\"Critical security vulnerability enabling vertical privilege escalation.\",\"fix\":\"Disallow privilege escalation: 'Admins may only assign permissions to a custom role that their own role explicitly possesses, unless an Owner grants explicit authorization.'\"},{\"quote\":\"Role changes are not logged in v1.\",\"problem\":\"Severe compliance and security risk for enterprise IT accounts requiring SOC 2 / ISO 27001 auditability.\",\"fix\":\"Include audit logging in v1 scope to record the actor, timestamp, affected role, and exact permission diffs for all role creation, edit, assignment, and deletion events.\"},{\"quote\":\"Changes apply at each user's next login.\",\"problem\":\"Security latency risk; if user sessions remain active long-term, revoked permissions will not take effect immediately.\",\"fix\":\"Implement immediate session invalidation or real-time token re-evaluation for any user whose role permissions are altered or revoked.\"},{\"quote\":\"Pricing for custom roles is TBD.\",\"problem\":\"Contradicts the Rollout section ('Enterprise plan only') and leaves commercial packaging unresolved prior to delivery.\",\"fix\":\"Resolve monetization upfront: 'Custom roles are included as an entitlement in the base Enterprise tier with no additional add-on fee.'\"},{\"quote\":\"Admins lock themselves out by removing their own admin permission.\",\"problem\":\"Risk is identified without any proposed product mitigation or system safeguard.\",\"fix\":\"Add a system constraint preventing users from modifying their own assigned role, and require at least one active Admin/Owner account to exist at all times.\"},{\"quote\":\"\",\"problem\":\"Missing capacity and scalability constraints on how many custom roles an account can create.\",\"fix\":\"Add a functional requirement defining limits: 'Allow accounts to create up to a maximum of 30 custom roles.'\"}]}"
+}
