@@ -4,7 +4,21 @@ A spellchecker for product requirements. Paste a PRD and it marks vague words, u
 
 [Try it](https://lakshmiprasanna93.github.io/prd-lint/)
 
-## What it looks for
+## Contents
+
+[Executive summary](#executive-summary) · [Problem and target user](#problem-and-target-user) · [My role](#my-role) · [Product decisions](#product-decisions) · [Evidence and results](#evidence-and-results) · [Limitations](#limitations) · [Next decision](#next-decision) · [Technical documentation](#technical-documentation)
+
+## Executive summary
+
+PRD Lint is a free, private, instant first pass on a PRD. It runs plain rules in the browser, so the same PRD always gets the same result and confidential text never leaves the page.
+
+In a benchmark against a general-purpose AI model on five PRDs with 44 planted problems, the model found more overall (86% against 59%). PRD Lint found more of the wording problems (93% against 88%), never skipped a missing section and gave the same answer every run. Used together, PRD Lint first and the model second, they found 93%. [Full results, including where PRD Lint loses](BENCHMARK.md).
+
+## Problem and target user
+
+**Who:** PMs writing or reviewing a PRD before it goes out.
+
+**The problem:** these gaps are easy to miss in your own draft:
 
 | In the text | Example | What it asks for |
 |---|---|---|
@@ -13,23 +27,52 @@ A spellchecker for product requirements. Paste a PRD and it marks vague words, u
 | Undecided items | "Pricing is TBD" | Who decides, and by when |
 | Goals with no number | "Make agents happier" | Where it is today, where it should be, by when |
 
-It also checks for seven sections: problem, users, success metrics, non-goals, risks, rollout and open questions. If the PRD mentions AI, it checks for two more: how you'll test the answers, and what the user sees when the AI is wrong.
+Whole sections go missing too: problem, users, success metrics, non-goals, risks, rollout and open questions. For AI features, two more: how you'll test the answers, and what the user sees when the AI is wrong.
 
-## Choices I made
+## My role
+
+I built it and benchmarked it: the rules, the page and the tests, plus the five benchmark PRDs, the answer key and the hand review of every model finding.
+
+## Product decisions
 
 - **Plain rules, no AI.** The same PRD always gets the same result, it works offline, and confidential text never leaves the page.
 - **Evidence clears a flag.** "Users want exports" is flagged. "Users want exports: 14 of 20 interviews raised it" isn't. "Improve activation from 40% to 55%" passes for the same reason.
 - **The score is for comparing drafts.** It starts at 100 and loses points for each flag and each missing section. Use it to see if draft two beats draft one, not to grade people.
+- **Publish where it loses.** The benchmark reports every measure, including the ones the model wins.
 
-## What it can't do
+## Evidence and results
 
-It reads wording, not ideas. A PRD can score 100 and still describe the wrong product. It only knows English.
+| | General-purpose model | PRD Lint |
+|---|---|---|
+| Planted problems found (mean per run) | **86%** | 59% |
+| Wording problems (28) | 88% | **93%** |
+| Substance problems (16) | **83%** | 0% |
+| Traps flagged (false positives, per run) | **2** | 4 |
+| Same problems found across runs (Jaccard) | 91% | **100%** |
 
-## How it compares with a general-purpose model
+- The model missed the absent Open questions section in all 3 runs. A rule never forgets to check.
+- PRD Lint found none of the substance problems, such as contradictions and permission gaps. It reads wording, not meaning, so this is the ceiling of the design, not a bug to fix.
 
-I ran five PRDs with 44 planted problems through PRD Lint and a general-purpose model, three times each. The model found 86% of them, PRD Lint 59%. PRD Lint found 93% of the wording problems and none of the substance ones, such as contradictions and permission gaps. It was the only one that never skipped a missing section and gave the same answer every run. [Full results, including where PRD Lint loses](BENCHMARK.md).
+Method, all measures and raw outputs are in [BENCHMARK.md](BENCHMARK.md). All 11 unit tests pass.
 
-## Run it
+## Limitations
+
+- It reads wording, not ideas. A PRD can score 100 and still describe the wrong product.
+- It only knows English.
+- It has more false positives than I expected: a harmless "clearly" or "obviously", and a "## Users" heading reported as a missing users section.
+- I wrote PRD Lint, the five benchmark PRDs and the answer key, so I may have planted problems that suit my own rules. Five PRDs and 44 problems is a small sample, with one model and one prompt.
+
+## Next decision
+
+**Fix the false positives first:** a "## Users" heading should count as the users section, and "clearly" or "obviously" shouldn't be flagged as assumptions. Its value is being the trusted first pass, and false alarms cost that trust.
+
+After that:
+- Your team's own word list and section names
+- A side-by-side score for two drafts
+
+## Technical documentation
+
+### Run it
 
 Open `index.html`. There's nothing to install. For the 11 tests, with Node 18 or later:
 
@@ -39,8 +82,12 @@ node --test
 
 `engine.js` holds the rules and has no page code in it. `index.html` is the page.
 
-## What I'd add next
+### Run the benchmark again
 
-- Your team's own word list and section names
-- A side-by-side score for two drafts
-- Fewer false positives: a “## Users” heading should count as the users section, and “clearly” or “obviously” shouldn’t be flagged as assumptions
+```bash
+node benchmark/run_prdlint.js
+GEMINI_API_KEY=... node benchmark/run_llm.js   # FORCE=1 to redo existing runs
+node benchmark/score.js
+```
+
+The benchmark also runs on GitHub Actions ([`benchmark.yml`](.github/workflows/benchmark.yml)) with a `GEMINI_API_KEY` repository secret.
