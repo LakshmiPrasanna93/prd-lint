@@ -36,15 +36,15 @@ Using both, PRD Lint first and the model second, finds 93% of planted problems p
 - **Answer key:** [`benchmark/answer_key.json`](benchmark/answer_key.json) holds 44 planted problems (28 wording, 16 substance) and 15 traps: sentences that are fine as written, such as a claim backed by "23 of 40 admins we interviewed". It was committed before any run.
 - **Model:** `gemini-3.8-flash` through the Gemini API, at its default temperature, on 19 Dec 2026. The prompt in [`benchmark/prompt.md`](benchmark/prompt.md) is what a PM might type into a chat window, plus a JSON shape so the answers can be scored.
 - **Runs:** three per PRD for each tool, 30 in all, on GitHub Actions ([`benchmark.yml`](.github/workflows/benchmark.yml)). Raw outputs are in [`benchmark/results`](benchmark/results).
-- **Scoring:** [`benchmark/score.js`](benchmark/score.js) matches each finding to a planted problem by the text it quotes. I checked every model finding by hand. Where the automatic match was wrong, or the finding was outside the key, my call is in [`benchmark/review.json`](benchmark/review.json) as a problem id, *valid*, *generic* or *noise*. A finding that hits a trap is a false positive. A second finding on a problem already found counts as neither right nor wrong.
+- **Scoring:** [`benchmark/score.js`](benchmark/score.js) matches each finding to a planted problem by the text it quotes. Every model finding was then checked one by one in an AI-assisted review. Where the automatic match was wrong, or the finding was outside the key, the call is in [`benchmark/review.json`](benchmark/review.json) as a problem id, *valid*, *generic* or *noise*. A finding that hits a trap is a false positive. A second finding on a problem already found counts as neither right nor wrong.
 - **Fix quality:** a fix counts as using the PRD's own words if it repeats at least two of its specific words. It's a rough proxy for "written for this PRD, not any PRD".
 
 ## Limits
 
-- I wrote PRD Lint, the five PRDs and the answer key, so I may have planted problems that suit my own rules. Splitting the score into wording and substance makes that visible: PRD Lint's 93% is on the half it was built for.
+- PRD Lint, the five PRDs and the answer key were made together, so the planted problems may suit PRD Lint's rules. Nobody independent has checked the scoring. Splitting the score into wording and substance makes that visible: PRD Lint's 93% is on the half it was built for.
 - Five PRDs and 44 problems is a small sample. One problem is about 2 points.
 - One model, one prompt. A stronger model or a better prompt would likely do better; a PM pasting a PRD without asking for missing sections might do worse.
-- Matching by quote is strict. I reviewed every model finding, but not every PRD Lint finding by hand, because its output is short and fixed.
+- Matching by quote is strict. Every model finding was reviewed, but not every PRD Lint finding, because its output is short and fixed.
 
 ## Run it again
 
