@@ -31,7 +31,12 @@ Whole sections go missing too: problem, users, success metrics, non-goals, risks
 
 ## My role
 
-I built it and benchmarked it: the rules, the page and the tests, plus the five benchmark PRDs, the answer key and the hand review of every model finding.
+| | |
+|---|---|
+| **My contribution** | I chose the product and asked for the benchmark: PRD Lint against a general-purpose model on completeness, false positives, consistency and actionability, with the losses published. |
+| **Development** | AI-assisted, under my direction. |
+| **AI in the product** | **None.** It runs plain rules in the browser. Only the benchmark calls an LLM, as the thing to compare against. |
+| **Evidence and docs** | [Benchmark with raw outputs](BENCHMARK.md) · 11 tests. No PRD, and no user testing yet. |
 
 ## Product decisions
 
@@ -60,7 +65,7 @@ Method, all measures and raw outputs are in [BENCHMARK.md](BENCHMARK.md). All 11
 - It reads wording, not ideas. A PRD can score 100 and still describe the wrong product.
 - It only knows English.
 - It has more false positives than I expected: a harmless "clearly" or "obviously", and a "## Users" heading reported as a missing users section.
-- I wrote PRD Lint, the five benchmark PRDs and the answer key, so I may have planted problems that suit my own rules. Five PRDs and 44 problems is a small sample, with one model and one prompt.
+- PRD Lint, the five benchmark PRDs and the answer key came from the same place, so the planted problems may suit its rules. Nobody independent has checked the scoring. Five PRDs and 44 problems is a small sample, with one model and one prompt.
 
 ## Next decision
 
